@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="24dp"
+    android:layout_marginTop="16dp"
+    android:layout_marginEnd="24dp"
+    app:cardBackgroundColor="@color/home_card_dark"
+    app:cardCornerRadius="24dp"
+    app:cardElevation="0dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="200dp"
+        android:padding="24dp">
+
+        <!-- Quest image placeholder (top-right corner) -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/vQuestImage"
+            android:layout_width="120dp"
+            android:elevation="@dimen/_1sdp"
+            android:layout_height="120dp"
+            app:cardCornerRadius="@dimen/_12sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" >
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/champa"
+                />
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Level tag -->
+        <TextView
+            android:id="@+id/tvQuestLevel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:letterSpacing="0.1"
+            android:text="@string/heritage_level_iv"
+            android:textAllCaps="true"
+            android:textColor="@color/home_gold"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/vQuestImage"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Quest title -->
+        <TextView
+            android:id="@+id/tvQuestTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            android:text="@string/champa_kingdom_s_legacy"
+            android:textColor="@color/home_text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/vQuestImage"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvQuestLevel" />
+
+        <!-- Difficulty + Embark row -->
+        <LinearLayout
+            android:id="@+id/llQuestBottom"
+            android:layout_width="0dp"
+            android:elevation="@dimen/_12sdp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvQuestTitle">
+
+            <!-- Difficulty section -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/difficulty"
+                    android:textAllCaps="true"
+                    android:textColor="@color/home_text_warm"
+                    android:textSize="10sp" />
+
+                <!-- Difficulty bars -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/vDiffBar1"
+                        android:layout_width="16dp"
+                        android:layout_height="4dp"
+                        android:background="@drawable/bg_home_diff_bar_active" />
+
+                    <View
+                        android:id="@+id/vDiffBar2"
+                        android:layout_width="16dp"
+                        android:layout_height="4dp"
+                        android:layout_marginStart="4dp"
+                        android:background="@drawable/bg_home_diff_bar_active" />
+
+                    <View
+                        android:id="@+id/vDiffBar3"
+                        android:layout_width="16dp"
+                        android:layout_height="4dp"
+                        android:layout_marginStart="4dp"
+                        android:background="@drawable/bg_home_diff_bar_inactive" />
+
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Embark button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEmbark"
+                style="@style/Widget.MaterialComponents.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="16dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="8dp"
+                android:text="@string/embark"
+                android:elevation="@dimen/_12sdp"
+                android:textColor="@color/home_bg"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/home_text_primary"
+                app:cornerRadius="12dp" />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

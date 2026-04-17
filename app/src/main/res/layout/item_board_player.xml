@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="5dp"
+    android:background="@drawable/bg_board_player_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="14dp">
+
+    <!-- Rank number -->
+    <TextView
+        android:id="@+id/tvBoardRank"
+        android:layout_width="28dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-bold"
+        android:gravity="center"
+        android:textColor="@color/home_text_primary"
+        android:textSize="16sp"
+        tools:text="4" />
+
+    <!-- Avatar -->
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/ivBoardAvatar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="10dp"
+        android:background="@color/board_surface"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Board.AvatarCircle"
+        app:strokeColor="@color/home_gold"
+        app:strokeWidth="0dp"
+        tools:src="@android:drawable/ic_menu_camera" />
+
+    <!-- Name + info column -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvBoardUsername"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-bold"
+            android:maxLines="1"
+            android:textColor="@color/home_text_primary"
+            android:textSize="14sp"
+            tools:text="CartoGeek" />
+
+        <TextView
+            android:id="@+id/tvBoardInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:fontFamily="sans-serif"
+            android:textColor="@color/board_text_muted"
+            android:textSize="11sp"
+            tools:text="ID: 88201 • LVL 38" />
+
+    </LinearLayout>
+
+    <!-- Points column -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvBoardPoints"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-bold"
+            android:gravity="end"
+            android:textColor="@color/home_text_primary"
+            android:textSize="17sp"
+            tools:text="11,450" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="end"
+            android:letterSpacing="0.1"
+            android:text="@string/points"
+            android:textAllCaps="true"
+            android:textColor="@color/home_green_active"
+            android:textSize="9sp" />
+
+    </LinearLayout>
+
+</LinearLayout>

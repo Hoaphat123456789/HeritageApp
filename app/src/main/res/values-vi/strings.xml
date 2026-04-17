@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Ứng dụng Di sản</string>
+    <string name="title_home">Trang chủ</string>
+    <string name="title_explore">Tìm kiếm</string>
+    <string name="title_board">Thông báo</string>
+    <string name="title_study">Cá nhân</string>
+    <string name="title_rank">Xếp hạng</string>
+    <string name="title_settings">Cài đặt</string>
+    <string name="msg_login_welcome">Chào mừng đến với Heritage App</string>
+    <string name="btn_login">Đăng nhập</string>
+    <string name="btn_register">Đăng ký</string>
+    <string name="title_register">Tạo tài khoản</string>
+    <string name="msg_goto_register">Chưa có tài khoản? Đăng ký tại đây</string>
+    <string name="menu_change_language">Đổi ngôn ngữ</string>
+    <string name="menu_logout">Đăng xuất</string>
+    <string name="drawer_user_name">Curator</string>
+    <string name="drawer_user_level">Cấp độ 1</string>
+    <string name="no_map">Không tìm thấy ứng dụng bản đồ</string>
+    <string name="view_address">Xem tất cả địa danh lân cận</string>
+</resources>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/_10sdp"
+    android:paddingBottom="@dimen/_10sdp"
+    android:paddingHorizontal="24dp">
+
+    <!-- Decorative nested frames + rank icon -->
+    <FrameLayout
+        android:layout_width="@dimen/_150sdp"
+        android:layout_height="@dimen/_150sdp">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_rank_hero_frame_outer" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_margin="@dimen/_10sdp"
+            android:background="@drawable/bg_rank_hero_frame_mid" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_margin="@dimen/_25sdp"
+            android:background="@drawable/bg_rank_hero_frame_inner" />
+
+        <ImageView
+            android:id="@+id/ivRankHeroIcon"
+            android:layout_width="@dimen/_35sdp"
+            android:layout_height="@dimen/_50sdp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            tools:src="@drawable/ic_rank_iron" />
+
+    </FrameLayout>
+
+    <!-- Username + rank subtitle -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:layout_marginTop="@dimen/_10sdp">
+
+        <TextView
+            android:id="@+id/tvRankUsername"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-black"
+            android:letterSpacing="-0.02"
+            android:textAllCaps="true"
+            android:textColor="@color/home_text_primary"
+            android:textSize="@dimen/_20ssp"
+            tools:text="HOAPHAT" />
+
+        <TextView
+            android:id="@+id/tvRankSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.2"
+            android:textAllCaps="true"
+            android:textColor="@color/home_gold"
+            android:textSize="@dimen/_12ssp"
+            tools:text="RANK 1 — IRON" />
+
+    </LinearLayout>
+
+</LinearLayout>

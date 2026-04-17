@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.hh.heritageapp.ui.screen.login.LoginFragment"
+        android:label="@string/btn_login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.hh.heritageapp.ui.screen.register.RegisterFragment"
+        android:label="@string/title_register"
+        tools:layout="@layout/fragment_register" />
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.hh.heritageapp.ui.screen.home.HomeFragment"
+        android:label="@string/title_home"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_homeFragment_to_detailFragment"
+            app:destination="@id/detailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/mapFragment"
+        android:name="com.hh.heritageapp.ui.screen.map.MapFragment"
+        android:label="@string/title_explore"
+        tools:layout="@layout/fragment_map" />
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.hh.heritageapp.ui.screen.history.HistoryFragment"
+        android:label="@string/title_rank"
+        tools:layout="@layout/fragment_history" />
+
+    <fragment
+        android:id="@+id/boardFragment"
+        android:name="com.hh.heritageapp.ui.screen.board.BoardFragment"
+        android:label="@string/title_board"
+        tools:layout="@layout/fragment_board" />
+
+    <fragment
+        android:id="@+id/studyFragment"
+        android:name="com.hh.heritageapp.ui.screen.study.StudyFragment"
+        android:label="@string/title_study"
+        tools:layout="@layout/fragment_study" />
+
+    <fragment
+        android:id="@+id/rankFragment"
+        android:name="com.hh.heritageapp.ui.screen.rank.RankFragment"
+        android:label="@string/title_rank"
+        tools:layout="@layout/fragment_rank">
+        <action
+            android:id="@+id/action_rankFragment_to_gameFragment"
+            app:destination="@id/gameFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/settingFragment"
+        android:name="com.hh.heritageapp.ui.screen.setting.SettingFragment"
+        android:label="@string/title_settings"
+        tools:layout="@layout/fragment_setting" />
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="com.hh.heritageapp.ui.screen.home.DetailFragment"
+        android:label="Detail"
+        tools:layout="@layout/fragment_detail">
+        <argument
+            android:name="itemId"
+            app:argType="integer" />
+        <argument
+            android:name="itemTitle"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/gameFragment"
+        android:name="com.hh.heritageapp.ui.screen.rank.GameFragment"
+        android:label="Heritage Guessr"
+        tools:layout="@layout/fragment_game">
+        <action
+            android:id="@+id/action_gameFragment_to_resultFragment"
+            app:destination="@id/resultFragment"
+            app:popUpTo="@id/gameFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/resultFragment"
+        android:name="com.hh.heritageapp.ui.screen.rank.ResultFragment"
+        android:label="Results"
+        tools:layout="@layout/fragment_result">
+        <argument
+            android:name="correctCount"
+            app:argType="integer"
+            android:defaultValue="0" />
+        <argument
+            android:name="totalCount"
+            app:argType="integer"
+            android:defaultValue="5" />
+        <argument
+            android:name="actualNames"
+            app:argType="string[]" />
+        <argument
+            android:name="guessedNames"
+            app:argType="string[]" />
+        <argument
+            android:name="isCorrects"
+            app:argType="boolean[]" />
+    </fragment>
+
+</navigation>

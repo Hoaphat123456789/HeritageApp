@@ -1,0 +1,62 @@
+[
+  {
+    "id": "rank_ha_long",
+    "rank": 1,
+    "name": "Vịnh Hạ Long",
+    "province": "Quảng Ninh",
+    "latitude": 20.9101,
+    "longitude": 107.1839,
+    "streetViewSearchRadiusMeters": 200,
+    "spotAgeYears": 500,
+    "alternativeNames": ["Ha Long Bay", "Halong Bay", "Hạ Long", "vinh ha long"],
+    "note": "Di sản thiên nhiên thế giới UNESCO 1994"
+  },
+  {
+    "id": "rank_hoi_an",
+    "rank": 2,
+    "name": "Phố cổ Hội An",
+    "province": "Quảng Nam",
+    "latitude": 15.8801,
+    "longitude": 108.338,
+    "streetViewSearchRadiusMeters": 200,
+    "spotAgeYears": 400,
+    "alternativeNames": ["Hội An", "Hoi An", "Hoian", "pho co hoi an"],
+    "note": "Di sản văn hóa thế giới UNESCO 1999"
+  },
+  {
+    "id": "rank_hue",
+    "rank": 3,
+    "name": "Kinh thành Huế",
+    "province": "Thừa Thiên Huế",
+    "latitude": 16.4698,
+    "longitude": 107.5796,
+    "streetViewSearchRadiusMeters": 300,
+    "spotAgeYears": 200,
+    "alternativeNames": ["Huế", "Hue", "Cố đô Huế", "Imperial Citadel of Hue", "kinh thanh hue"],
+    "note": "Di sản văn hóa thế giới UNESCO 1993"
+  },
+  {
+    "id": "rank_my_son",
+    "rank": 4,
+    "name": "Thánh địa Mỹ Sơn",
+    "province": "Quảng Nam",
+    "latitude": 15.7686,
+    "longitude": 108.1219,
+    "streetViewSearchRadiusMeters": 200,
+    "spotAgeYears": 1500,
+    "alternativeNames": ["Mỹ Sơn", "My Son", "My Son Sanctuary", "thanh dia my son"],
+    "note": "Di sản văn hóa thế giới UNESCO 1999 — tháp Chăm"
+  },
+  {
+    "id": "rank_trang_an",
+    "rank": 5,
+    "name": "Tràng An",
+    "province": "Ninh Bình",
+    "latitude": 20.2583,
+    "longitude": 105.9197,
+    "streetViewSearchRadiusMeters": 200,
+    "spotAgeYears": 300,
+    "alternativeNames": ["Trang An", "Tràng An Landscape Complex", "trang an"],
+    "note": "Di sản hỗn hợp thế giới UNESCO 2014"
+  }
+]

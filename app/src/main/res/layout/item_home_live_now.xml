@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="24dp"
+    android:layout_marginTop="16dp"
+    android:layout_marginEnd="24dp"
+    app:cardBackgroundColor="@color/home_card_mid"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="4dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Stacked avatar placeholders -->
+        <LinearLayout
+            android:id="@+id/llAvatars"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!-- Avatar 1 placeholder -->
+            <View
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="@drawable/home_ava_1"
+                android:elevation="0dp" />
+
+            <!-- Avatar 2 placeholder (overlaps left by 12dp) -->
+            <View
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="-12dp"
+                android:background="@drawable/home_ava_2"
+                android:elevation="1dp" />
+
+            <!-- +12k count bubble (overlaps left by 12dp) -->
+            <TextView
+                android:id="@+id/tvAvatarCount"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="-12dp"
+                android:background="@drawable/bg_home_avatar_green"
+                android:elevation="2dp"
+                android:gravity="center"
+                android:text="@string/_12k"
+                android:textColor="@color/home_green_forest"
+                android:textSize="8sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Text: LIVE NOW + description -->
+        <LinearLayout
+            android:id="@+id/llLiveNowText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/vGreenDot"
+            app:layout_constraintStart_toEndOf="@id/llAvatars"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.1"
+                android:text="@string/live_now"
+                android:textAllCaps="true"
+                android:textColor="@color/home_text_warm"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvLiveNowDescription"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/archivists_exploring"
+                android:textColor="@color/home_green_light"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Green dot indicator -->
+        <View
+            android:id="@+id/vGreenDot"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="@drawable/bg_home_green_dot"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

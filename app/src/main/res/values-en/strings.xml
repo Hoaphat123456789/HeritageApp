@@ -1,0 +1,19 @@
+<resources>
+    <string name="rank_street_view_demo_hint">Street View — fullscreen demo (Ha Long Bay). Swipe to look around.</string>
+    <string name="rank_street_view_error">Could not load Street View for this location. Check your network and try again.</string>
+    <string name="rank_street_view_load_failed">Unable to read rank list.</string>
+
+    <string name="error_alias_required">Curator name is required</string>
+    <string name="error_email_required">Email is required</string>
+    <string name="error_email_invalid">Invalid email address</string>
+    <string name="error_password_required">Password is required</string>
+    <string name="error_password_too_short">Password must be at least 6 characters</string>
+    <string name="error_confirm_password_required">Confirm password is required</string>
+    <string name="error_confirm_password_mismatch">Passwords do not match</string>
+    <string name="menu_change_language">Change language</string>
+    <string name="menu_logout">Logout</string>
+    <string name="drawer_user_name">Curator</string>
+    <string name="drawer_user_level">Level 1</string>
+    <string name="no_map">Không tìm thấy ứng dụng bản đồ</string>
+    <string name="view_address">Xem tất cả địa danh lân cận</string>
+</resources>

@@ -1,0 +1,190 @@
+[versions]
+agp = "9.0.1"
+coreKtx = "1.18.0"
+junit = "4.13.2"
+junitVersion = "1.3.0"
+espressoCore = "3.7.0"
+lifecycleRuntimeKtx = "2.10.0"
+activityCompose = "1.13.0"
+composeBom = "2025.07.00"
+lifecycleExtensions = "2.0.0"
+appcompat = "1.7.1"
+billing = "8.3.0"
+cameraView = "2.7.2"
+constraintlayout = "2.0.4"
+datastorePreferences = "1.2.1"
+dotsindicator = "5.1.0"
+exoCore = "2.19.0"
+facebook-android-sdk = "18.1.3"
+audience-network-sdk = "6.16.0"
+firebase-bom = "33.13.0"
+firebaseAnalytics = "23.0.0"
+firebase-crashlytics-plugin = "2.9.9"
+glide = "4.16.0"
+google-services-plugin = "4.4.1"
+guava = "33.4.8-android"
+hilt = "2.59"
+installreferrer = "2.2"
+ksp = "2.3.6"
+lifecycleLivedataKtx = "2.9.0"
+lifecycleViewmodelKtx = "2.9.0"
+lottie = "6.6.7"
+material = "1.12.0"
+multidex = "2.0.1"
+cameraX = "1.4.0"
+navigation = "2.9.7"
+okhttp = "4.12.0"
+play-services-ads-identifier = "18.2.0"
+play-services-loccation = "21.3.0"
+play-services-map = "19.2.0"
+android-maps-utils = "3.8.2"
+playServicesAds = "25.1.0"
+playServicesAppset = "16.1.0"
+retrofit = "2.9.0"
+retrofit2 = "0.9.2"
+review = "2.0.2"
+reviewKtx = "2.0.2"
+roomRuntime = "2.7.1"
+roundedImageView = "2.3.0"
+rxAndroid = "2.1.1"
+rxJava2 = "2.2.20"
+rxJava3 = "2.9.0"
+rxPermission = "v0.12"
+sandwich = "2.0.8"
+sdpAndroid = "1.1.1"
+shimmer = "0.5.0"
+sspAndroid = "1.1.1"
+timber = "5.0.1"
+webpdecoder = "2.7.4.16.0"
+
+mediation-applovin = "13.6.1.0"
+mediation-inmobi = "11.1.1.1"
+mediation-ironsource = "9.3.0.2"
+mediation-vungle = "7.7.1.0"
+mediation-facebook = "6.21.0.1"
+mediation-mintegral = "17.0.91.0"
+mediation-pangle = "7.9.1.2.0"
+mediation-unity = "4.17.0.0"
+unityAds = "4.16.5"
+appsflyer = "6.17.4"
+componentverifysdk = "13.3.1.301"
+desugar_jdk_libs = "2.1.5"
+activity = "1.12.2"
+
+kotlinx-coroutines = "1.8.1"
+app-update = "2.1.0"
+adjust = "5.4.3"
+homereferrer = "1.0.0.6"
+
+[libraries]
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+androidx-compose-material3-adaptive-navigation-suite = { group = "androidx.compose.material3", name = "material3-adaptive-navigation-suite" }
+androidx-lifecycle-extensions = { group = "androidx.lifecycle", name = "lifecycle-extensions", version.ref = "lifecycleExtensions" }
+androidx-lifecycle-runtime = { group = "androidx.lifecycle", name = "lifecycle-runtime", version.ref = "lifecycleExtensions" }
+androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activity" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastorePreferences" }
+androidx-lifecycle-livedata-ktx = { group = "androidx.lifecycle", name = "lifecycle-livedata-ktx", version.ref = "lifecycleLivedataKtx" }
+androidx-lifecycle-viewmodel-ktx = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-ktx", version.ref = "lifecycleViewmodelKtx" }
+androidx-multidex = { module = "androidx.multidex:multidex", version.ref = "multidex" }
+androidx-navigation-fragment-ktx = { group = "androidx.navigation", name = "navigation-fragment-ktx", version.ref = "navigation" }
+androidx-navigation-ui-ktx = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigation" }
+androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "roomRuntime" }
+androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "roomRuntime" }
+androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "roomRuntime" }
+billing = { module = "com.android.billingclient:billing", version.ref = "billing" }
+camera-view = { group = "com.otaliastudios", name = "cameraview", version.ref = "cameraView" }
+exo-player-core = { module = "com.google.android.exoplayer:exoplayer-core", version.ref = "exoCore" }
+exo-player-dash = { module = "com.google.android.exoplayer:exoplayer-dash", version.ref = "exoCore" }
+exo-player-ui = { module = "com.google.android.exoplayer:exoplayer-ui", version.ref = "exoCore" }
+facebook-android-sdk = { module = "com.facebook.android:facebook-android-sdk", version.ref = "facebook-android-sdk" }
+audience-network-sdk = { module = "com.facebook.android:audience-network-sdk", version.ref = "audience-network-sdk" }
+firebase-analytics = { module = "com.google.firebase:firebase-analytics", version.ref = "firebaseAnalytics" }
+firebase-auth = { module = "com.google.firebase:firebase-auth" }
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebase-bom" }
+firebase-config = { module = "com.google.firebase:firebase-config" }
+firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
+glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "glide" }
+webpdecoder = { module = "com.github.zjupure:webpdecoder", version.ref = "webpdecoder" }
+okhttp3-integration = { module = "com.github.bumptech.glide:okhttp3-integration", version.ref = "glide" }
+compiler = { module = "com.github.bumptech.glide:ksp", version.ref = "glide" }
+guava = { module = "com.google.guava:guava", version.ref = "guava" }
+hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-android-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
+installreferrer = { module = "com.android.installreferrer:installreferrer", version.ref = "installreferrer" }
+lottie = { module = "com.airbnb.android:lottie", version.ref = "lottie" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+okhttp-logging-interceptor = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
+play-services-ads = { module = "com.google.android.gms:play-services-ads", version.ref = "playServicesAds" }
+play-services-ads-identifier = { module = "com.google.android.gms:play-services-ads-identifier", version.ref = "play-services-ads-identifier" }
+play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "play-services-loccation" }
+play-services-map = { module = "com.google.android.gms:play-services-maps", version.ref = "play-services-map" }
+android-maps-utils = { module = "com.google.maps.android:android-maps-utils", version.ref = "android-maps-utils" }
+play-services-appset = { module = "com.google.android.gms:play-services-appset", version.ref = "playServicesAppset" }
+retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
+retrofit-converter-gson = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofit" }
+retrofit2-kotlin-coroutines-adapter = { module = "com.jakewharton.retrofit:retrofit2-kotlin-coroutines-adapter", version.ref = "retrofit2" }
+review = { module = "com.google.android.play:review", version.ref = "review" }
+review-ktx = { module = "com.google.android.play:review-ktx", version.ref = "reviewKtx" }
+rounded-image-view = { module = "com.makeramen:roundedimageview", version.ref = "roundedImageView" }
+rx-android = { module = "io.reactivex.rxjava2:rxandroid", version.ref = "rxAndroid" }
+rx-java2 = { module = "io.reactivex.rxjava2:rxjava", version.ref = "rxJava2" }
+rx-java3 = { module = "com.squareup.retrofit2:adapter-rxjava3", version.ref = "rxJava3" }
+rx-permission = { group = "com.github.tbruyelle", name = "RxPermissions", version.ref = "rxPermission" }
+camera-core = { group = "androidx.camera", name = "camera-core", version.ref = "cameraX" }
+camera-camera2 = { group = "androidx.camera", name = "camera-camera2", version.ref = "cameraX" }
+camera-lifecycle = { group = "androidx.camera", name = "camera-lifecycle", version.ref = "cameraX" }
+camera-view-x = { group = "androidx.camera", name = "camera-view", version.ref = "cameraX" }
+camera-video = { group = "androidx.camera", name = "camera-video", version.ref = "cameraX" }
+sandwich = { module = "com.github.skydoves:sandwich", version.ref = "sandwich" }
+sandwich-retrofit = { module = "com.github.skydoves:sandwich-retrofit", version.ref = "sandwich" }
+sdp = { module = "com.intuit.sdp:sdp-android", version.ref = "sdpAndroid" }
+shimmer = { module = "com.facebook.shimmer:shimmer", version.ref = "shimmer" }
+ssp = { module = "com.intuit.ssp:ssp-android", version.ref = "sspAndroid" }
+timber = { group = "com.jakewharton.timber", name = "timber", version.ref = "timber" }
+mediation-facebook = { module = "com.google.ads.mediation:facebook", version.ref = "mediation-facebook" }
+mediation-applovin = { module = "com.google.ads.mediation:applovin", version.ref = "mediation-applovin" }
+mediation-vungle = { module = "com.google.ads.mediation:vungle", version.ref = "mediation-vungle" }
+mediation-pangle = { module = "com.google.ads.mediation:pangle", version.ref = "mediation-pangle" }
+mediation-mintegral = { module = "com.google.ads.mediation:mintegral", version.ref = "mediation-mintegral" }
+mediation-unity = { module = "com.google.ads.mediation:unity", version.ref = "mediation-unity" }
+mediation-ironsource = { module = "com.google.ads.mediation:ironsource", version.ref = "mediation-ironsource" }
+mediation-inmobi = { module = "com.google.ads.mediation:inmobi", version.ref = "mediation-inmobi" }
+appsflyer = { module = "com.appsflyer:af-android-sdk", version.ref = "appsflyer" }
+unity-ads = { module = "com.unity3d.ads:unity-ads", version.ref = "unityAds" }
+componentverifysdk = { module = "com.huawei.hms:componentverifysdk", version.ref = "componentverifysdk" }
+desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar_jdk_libs" }
+dotsindicator = { module = "com.tbuonomo:dotsindicator", version.ref = "dotsindicator" }
+adjust = { module = "com.adjust.sdk:adjust-android", version.ref = "adjust" }
+homereferrer = { module = "com.miui.referrer:homereferrer", version.ref = "homereferrer" }
+
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "kotlinx-coroutines" }
+app-update = { module = "com.google.android.play:app-update", version.ref = "app-update" }
+app-update-ktx = { module = "com.google.android.play:app-update-ktx", version.ref = "app-update" }
+
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebase-crashlytics-plugin" }
+google-services = { id = "com.google.gms.google-services", version.ref = "google-services-plugin" }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+navigation-safeargs = { id = "androidx.navigation.safeargs.kotlin", version.ref = "navigation" }

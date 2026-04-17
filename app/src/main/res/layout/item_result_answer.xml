@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_game_progress_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="14dp"
+    android:paddingVertical="12dp">
+
+    <!-- Result icon -->
+    <TextView
+        android:id="@+id/tvResultIcon"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:gravity="center"
+        android:textSize="16sp"
+        tools:text="✓" />
+
+    <!-- Names column -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvActualName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/home_text_primary"
+            android:textSize="13sp"
+            tools:text="Vịnh Hạ Long" />
+
+        <TextView
+            android:id="@+id/tvGuessedName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="#80FFF6DF"
+            android:textSize="11sp"
+            tools:text="Bạn đoán: Ha Long" />
+    </LinearLayout>
+
+    <!-- Score badge -->
+    <TextView
+        android:id="@+id/tvScoreBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_rank_progress_drawable"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="4dp"
+        android:textColor="@color/home_bg"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        tools:text="+1" />
+
+</LinearLayout>

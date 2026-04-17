@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
+    android:gravity="start"
+    android:orientation="horizontal">
+
+    <!-- Gold left accent bar -->
+    <View
+        android:layout_width="3dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="12dp"
+        android:layout_marginTop="2dp"
+        android:background="@color/home_gold"
+        android:minHeight="20dp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvContent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:lineSpacingMultiplier="1.45"
+            android:textColor="#E8E2D9"
+            android:textSize="14sp"
+            tools:text="@string/ch_nh_l_i_n_th_i_h_a_t_i_c_hu_ki_n_tr_c_n_y_ti_u_bi_u_cho_l_i_tr_ng_thi_m_i_p_c" />
+
+        <TextView
+            android:id="@+id/tvTimestamp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="#444444"
+            android:textSize="11sp"
+            tools:text="Vừa xong" />
+    </LinearLayout>
+
+</LinearLayout>

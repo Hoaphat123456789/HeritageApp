@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/board_bg"
+    android:orientation="vertical"
+    android:paddingTop="40dp"
+    android:paddingBottom="28dp">
+
+    <!-- Season label -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.15"
+        android:text="@string/season_of_antiquity_week_4"
+        android:textAllCaps="true"
+        android:textColor="@color/board_season_text"
+        android:textSize="11sp" />
+
+    <!-- Title -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="6dp"
+        android:fontFamily="sans-serif-black"
+        android:letterSpacing="-0.02"
+        android:text="@string/global_rankings"
+        android:textColor="@color/home_text_primary"
+        android:textSize="28sp" />
+
+    <!-- Podium: rank 2 (left) | rank 1 (center, elevated) | rank 3 (right) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:gravity="bottom"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp">
+
+        <!-- Rank 2 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:layout_width="80dp"
+                android:background="@drawable/board_1"
+                android:layout_height="80dp">
+
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvNameRank2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:textColor="@color/home_text_primary"
+                android:textSize="12sp"
+                tools:text="Marco Polo" />
+
+            <TextView
+                android:id="@+id/tvPointsRank2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/home_text_warm"
+                android:textSize="11sp"
+                tools:text="14,205 pts" />
+
+        </LinearLayout>
+
+        <!-- Rank 1 (center, elevated by crown + larger avatar) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.2"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <!-- Crown icon -->
+            <ImageView
+                android:layout_width="28dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_board_crown" />
+
+            <FrameLayout
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:background="@drawable/board_2"
+                android:layout_marginTop="6dp">
+
+
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvNameRank1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif-bold"
+                android:maxLines="1"
+                android:textColor="@color/home_gold"
+                android:textSize="13sp"
+                tools:text="The Archivist" />
+
+            <TextView
+                android:id="@+id/tvPointsRank1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="sans-serif-bold"
+                android:textColor="@color/home_gold"
+                android:textSize="12sp"
+                tools:text="18,940 pts" />
+
+        </LinearLayout>
+
+        <!-- Rank 3 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:layout_width="80dp"
+                android:background="@drawable/board_3"
+                android:layout_height="80dp">
+
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvNameRank3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:textColor="@color/home_text_primary"
+                android:textSize="12sp"
+                tools:text="Athena_99" />
+
+            <TextView
+                android:id="@+id/tvPointsRank3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/home_text_warm"
+                android:textSize="11sp"
+                tools:text="12,880 pts" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Thin gold divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="24dp"
+        android:background="@color/board_divider_gold" />
+
+</LinearLayout>

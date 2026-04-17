@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="8dp"
+    android:layout_marginEnd="8dp"
+    android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="@color/study_card_bg"
+    app:cardCornerRadius="10dp"
+    app:cardElevation="0dp">
+
+    <!-- Thumbnail + badge -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="110dp">
+
+            <ImageView
+                android:id="@+id/ivStudySiteImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/study_site_image_bg"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                tools:src="@android:drawable/ic_menu_camera" />
+
+            <!-- LVL badge top-right -->
+            <TextView
+                android:id="@+id/tvStudySiteLevel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="8dp"
+                android:background="@drawable/bg_study_level_badge"
+                android:fontFamily="sans-serif-bold"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="2dp"
+                android:textColor="@color/white"
+                android:textSize="10sp"
+                tools:text="LVL 02" />
+
+        </FrameLayout>
+
+        <!-- Info below image -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="10dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="10dp">
+
+            <TextView
+                android:id="@+id/tvStudySiteName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-bold"
+                android:maxLines="1"
+                android:textColor="@color/home_text_primary"
+                android:textSize="13sp"
+                tools:text="Ha Long Bay" />
+
+            <TextView
+                android:id="@+id/tvStudySiteType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="sans-serif"
+                android:maxLines="1"
+                android:textColor="@color/board_text_muted"
+                android:textSize="11sp"
+                tools:text="Natural Heritage" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

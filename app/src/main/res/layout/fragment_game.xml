@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/home_bg">
+
+    <!-- Street View — full screen, vẽ đầu tiên (dưới cùng z-order) -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/streetViewHost"
+        android:name="com.google.android.gms.maps.SupportStreetViewPanoramaFragment"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Gradient scrim phía trên bottom panel -->
+    <View
+        android:id="@+id/viewScrim"
+        android:layout_width="0dp"
+        android:layout_height="180dp"
+        android:background="@drawable/bg_game_scrim_bottom"
+        app:layout_constraintBottom_toTopOf="@id/layoutBottomPanel"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Timer chip — góc trên phải -->
+    <LinearLayout
+        android:id="@+id/layoutTimerChip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_game_progress_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="5dp"
+            android:text="⏱"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/home_gold"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            tools:text="02:00" />
+    </LinearLayout>
+
+    <!-- Progress card — góc trên trái -->
+    <LinearLayout
+        android:id="@+id/layoutProgressCard"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_game_progress_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.1"
+                android:text="@string/current_rank"
+                android:textColor="#80FFF6DF"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/ivRankTierIcon"
+                    android:layout_width="14dp"
+                    android:layout_height="18dp"
+                    android:layout_marginEnd="4dp"
+                    tools:src="@drawable/ic_rank_iron" />
+
+                <TextView
+                    android:id="@+id/tvRankTierName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/home_gold"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    tools:text="Iron" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="28dp"
+            android:layout_marginHorizontal="12dp"
+            android:background="#1AFFF6DF" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.1"
+                android:text="@string/progress"
+                android:textColor="#80FFF6DF"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvProgress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/home_text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="0 / 5" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="28dp"
+            android:layout_marginHorizontal="12dp"
+            android:background="#1AFFF6DF" />
+
+        <TextView
+            android:id="@+id/btnHint"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_game_hint_btn"
+            android:gravity="center"
+            android:text="✦"
+            android:textColor="@color/home_gold"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <!-- Street View không khả dụng -->
+    <LinearLayout
+        android:id="@+id/layoutStreetError"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/layoutBottomPanel"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/street_view_kh_ng_kh_d_ng_t_i_v_tr_n_y_nh_y_o_n_d_a_tr_n_t_n_di_s_n"
+            android:textColor="#CCFFF6DF"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!--
+        FIX GÓC TRẮNG:
+        View này align TOP với TOP của layoutBottomPanel — đúng chỗ 2 góc bo tròn.
+        Màu #1C1B1B = đúng màu nền bottom panel → che Street View trắng ở phía sau.
+        Đặt TRƯỚC layoutBottomPanel trong XML nên được vẽ phía dưới nó (z-order thấp hơn).
+    -->
+    <View
+        android:id="@+id/viewCornerFill"
+        android:layout_width="0dp"
+        android:layout_height="28dp"
+        android:background="#1C1B1B"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/layoutBottomPanel" />
+
+    <!-- Bottom game panel (vẽ SAU viewCornerFill → trên đầu nó) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutBottomPanel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_game_bottom_panel"
+        android:paddingTop="20dp"
+        android:paddingBottom="24dp"
+        android:paddingHorizontal="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/tvIdentityLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.12"
+            android:text="@string/identity_of_heritage"
+            android:textColor="#80FFF6DF"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <EditText
+            android:id="@+id/etHeritageName"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_game_input_field"
+            android:hint="@string/t_n_di_s_n"
+            android:imeOptions="actionDone"
+            android:inputType="textCapWords"
+            android:maxLines="1"
+            android:paddingHorizontal="14dp"
+            android:textColor="@color/home_text_primary"
+            android:textColorHint="#4DFFF6DF"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvIdentityLabel" />
+
+        <TextView
+            android:id="@+id/tvYearsLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:letterSpacing="0.1"
+            android:text="@string/years_old_guess"
+            android:textColor="#80FFF6DF"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/tvYearsValue"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etHeritageName" />
+
+        <TextView
+            android:id="@+id/tvYearsValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/home_gold"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etHeritageName"
+            tools:text="50 Years" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/sliderYears"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:stepSize="50"
+            android:value="50"
+            android:valueFrom="50"
+            android:valueTo="2000"
+            app:haloColor="#33FFD700"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvYearsLabel"
+            app:thumbColor="@color/home_gold"
+            app:thumbRadius="10dp"
+            app:trackColorActive="@color/home_gold"
+            app:trackColorInactive="#33FFF6DF"
+            app:trackHeight="3dp" />
+
+        <LinearLayout
+            android:id="@+id/layoutSliderLabels"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/sliderYears">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/modern"
+                android:textColor="#4DFFF6DF"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:text="@string/ancient"
+                android:textColor="#4DFFF6DF"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnSubmitGuess"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_game_submit_btn"
+            android:gravity="center"
+            android:letterSpacing="0.08"
+            android:text="@string/submit_guess"
+            android:textColor="@color/home_bg"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/layoutSliderLabels" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="normalAnimTime">300</integer>
+    <integer name="dialog_anim_time">500</integer>
+    <integer name="photo_rotation">-7</integer>
+    <integer name="min_width_size">250</integer>
+
+    <integer name="minLengthPassword">8</integer>
+    <integer name="maxLengthPassword">16</integer>
+    <integer name="minLengthIdUser">3</integer>
+    <integer name="maxLengthIdUser">128</integer>
+
+    <integer name="font_light">100</integer>
+    <integer name="font_regular">400</integer>
+    <integer name="font_medium">500</integer>
+    <integer name="font_bold">700</integer>
+</resources>

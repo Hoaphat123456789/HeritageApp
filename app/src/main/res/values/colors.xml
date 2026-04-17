@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="rank_street_bg">#FF121212</color>
+    <color name="rank_overlay_scrim">#CC0D0D0D</color>
+    <color name="rank_error_scrim">#E6000000</color>
+    <color name="rank_text_secondary">#B3FFFFFF</color>
+    <color name="login_bg">#FF090A0E</color>
+    <color name="login_gold">#FFFFD700</color>
+    <color name="login_text_primary">#FFD0C6AB</color>
+    <color name="login_text_muted">#66D0C6AB</color>
+    <color name="login_teal">#FF4EDEA3</color>
+    <color name="login_card_dark">#CC1C1E25</color>
+    <color name="login_input_dark">#800E0E0E</color>
+    <color name="login_button_text">#FF705E00</color>
+    <color name="register_bg">#FF131313</color>
+    <color name="register_label">#B3FFD700</color>
+    <color name="register_input_bg">#FF1C1B1B</color>
+    <color name="register_input_hint">#66D0C6AB</color>
+    <color name="register_divider">#4DE5E2E1</color>
+    <color name="register_button_text">#FFFFF6DF</color>
+
+    <!-- New colors for Nav -->
+    <color name="nav_selected">#10B981</color>
+    <color name="nav_unselected">#E5E2E1</color>
+    <color name="nav_background">#353534</color>
+    <color name="color_pri01">#FFD700</color>
+
+    <!-- Home screen -->
+    <color name="home_bg">#131313</color>
+    <color name="home_surface">#353534</color>
+    <color name="home_surface_secondary">#201F1F</color>
+    <color name="home_card_dark">#1C1B1B</color>
+    <color name="home_card_mid">#2A2A2A</color>
+    <color name="home_avatar_bg">#3A3939</color>
+    <color name="home_text_primary">#E5E2E1</color>
+    <color name="home_text_warm">#D0C6AB</color>
+    <color name="home_gold">#FFD700</color>
+    <color name="home_gold_text">#705E00</color>
+    <color name="home_green_active">#10B981</color>
+    <color name="home_green_light">#4EDEA3</color>
+    <color name="home_green_vivid">#00A572</color>
+    <color name="home_green_forest">#00311F</color>
+    <color name="home_hero_placeholder">#1A3A2A</color>
+    <color name="home_badge_green">#CC00A572</color>
+    <color name="home_btn_map_bg">#66353534</color>
+    <color name="home_border">#4D4D4732</color>
+    <color name="home_border_subtle">#334D4732</color>
+    <color name="home_gold_dim">#33FFD700</color>
+    <color name="colorBackground">#131313</color>
+
+    <!-- Rank screen -->
+    <color name="rank_gold_text_active">#FFF6DF</color>
+    <color name="rank_card_bg">#66353534</color>
+    <color name="rank_ladder_inactive_bg">#0E0E0E</color>
+    <color name="rank_ladder_active_border">#1AFFF6DF</color>
+    <color name="rank_gold_10">#1AFFD700</color>
+    <color name="rank_gold_20">#33FFD700</color>
+    <color name="rank_gold_40">#66FFD700</color>
+    <color name="rank_card_border">#1A4D4732</color>
+
+    <!-- Map screen -->
+    <color name="map_bg">#242f3e</color>
+
+    <!-- Board (Global Rankings) screen -->
+    <color name="board_bg">#131313</color>
+    <color name="board_surface">#161B22</color>
+    <color name="board_surface_mid">#1C2129</color>
+    <color name="board_text_muted">#8B949E</color>
+    <color name="board_green">#10B981</color>
+    <color name="board_season_text">#806B2C</color>
+    <color name="board_hex_silver">#4D5562</color>
+    <color name="board_hex_silver_fill">#1A4D5562</color>
+    <color name="board_hex_bronze">#A06030</color>
+    <color name="board_hex_bronze_fill">#1AA06030</color>
+    <color name="board_hex_gold_fill">#1AFFD700</color>
+    <color name="board_badge_silver">#6B7280</color>
+    <color name="board_badge_bronze">#CD7F32</color>
+    <color name="board_highlight_bg">#1C2415</color>
+    <color name="board_highlight_border">#CCFFD700</color>
+    <color name="board_divider_gold">#1AFFD700</color>
+    <color name="board_player_card_bg">#131820</color>
+
+    <!-- Study Mode screen -->
+    <color name="study_card_bg">#1A1D24</color>
+    <color name="study_card_mid">#22262F</color>
+    <color name="study_btn_red">#C62828</color>
+    <color name="study_btn_red_pressed">#B71C1C</color>
+    <color name="study_level_badge_bg">#107A55</color>
+    <color name="study_artifact_icon_bg">#2A2000</color>
+    <color name="study_difficulty_yellow">#F59E0B</color>
+    <color name="study_difficulty_teal">#4EDEA3</color>
+    <color name="study_difficulty_red">#EF4444</color>
+    <color name="study_site_image_bg">#1A3A2A</color>
+    <color name="study_divider">#1AFFFFFF</color>
+
+    <!-- Rank tier icon colors -->
+    <color name="rank_tier_iron">#9E9E9E</color>
+    <color name="rank_tier_bronze">#CD7F32</color>
+    <color name="rank_tier_silver">#C0C0C0</color>
+    <color name="rank_tier_platinum">#E5E4E2</color>
+    <color name="rank_tier_diamond">#60A5FA</color>
+    <color name="rank_tier_master">#F97316</color>
+    <color name="rank_tier_grandmaster">#8B5CF6</color>
+
+</resources>

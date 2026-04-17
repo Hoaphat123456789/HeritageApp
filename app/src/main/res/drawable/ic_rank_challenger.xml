@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="16dp"
+    android:height="21dp"
+    android:viewportWidth="16"
+    android:viewportHeight="21">
+    <!-- Crown prongs -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M1,4 L3,1 L5,4 L8,0 L11,4 L13,1 L15,4 L16,4 L16,13 C16,17.4 12,21 8,21 C4,21 0,17.4 0,13 L0,4 Z" />
+    <path
+        android:fillColor="#33FFFFFF"
+        android:pathData="M2,6 L14,6 L14,12.5 C14,15.9 11.1,18.5 8,18.5 C4.9,18.5 2,15.9 2,12.5 Z" />
+</vector>
