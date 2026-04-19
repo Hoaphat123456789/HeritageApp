@@ -2,11 +2,12 @@ package com.hh.heritageapp.ui.screen.map
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.graphics.drawable.toDrawable
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.hh.heritageapp.R
 import com.hh.heritageapp.databinding.ItemNearbySpotCardBinding
 
 data class NearbySpotItem(
@@ -34,15 +35,18 @@ class NearbySpotAdapter :
 
         fun bind(item: NearbySpotItem) {
             binding.tvNearbyName.text = item.name
+
             if (!item.imageUrl.isNullOrEmpty()) {
                 Glide.with(binding.root.context)
                     .load(item.imageUrl)
+                    .placeholder(R.color.home_hero_placeholder)
+                    .thumbnail(0.1f)
+                    .override(400, 500)
+                    .diskCacheStrategy(DiskCacheStrategy.ALL)
                     .centerCrop()
-                    .placeholder(0xFF1A3A2A.toInt().toDrawable())
                     .into(binding.ivNearbyImage)
             } else {
-                binding.ivNearbyImage.setImageDrawable(null)
-                binding.ivNearbyImage.setBackgroundColor(0xFF1A3A2A.toInt())
+                binding.ivNearbyImage.setImageResource(R.color.home_hero_placeholder)
             }
         }
     }

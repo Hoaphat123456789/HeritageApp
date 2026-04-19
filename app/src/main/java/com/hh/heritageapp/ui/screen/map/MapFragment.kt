@@ -16,9 +16,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MapFragment : BaseFragmentHerit<FragmentMapBinding, MapViewModel>({
@@ -130,6 +132,35 @@ class MapFragment : BaseFragmentHerit<FragmentMapBinding, MapViewModel>({
         manager.cluster()
     }
 
+    override fun onResume() {
+        super.onResume()
+        showRandomSpotBottomSheetIfPossible()
+    }
+
+    /**
+     * Một lần duy nhất mỗi khi mở app (cold start): hiển thị bottom sheet địa danh ngẫu nhiên.
+     * Chuyển tab rồi quay lại Map sẽ không mở lại. Chờ [MapViewModel.spotsState] load xong nếu cần.
+     */
+    private fun showRandomSpotBottomSheetIfPossible() {
+        synchronized(randomSpotSheetLock) {
+            if (randomSpotSheetShownThisAppSession) return
+        }
+        scope.launch {
+            viewModel.spotsState.filter { it.isNotEmpty() }.first()
+            if (!isAdded) return@launch
+            val spot = viewModel.randomSpotOrNull() ?: return@launch
+            synchronized(randomSpotSheetLock) {
+                if (randomSpotSheetShownThisAppSession) return@launch
+                randomSpotSheetShownThisAppSession = true
+            }
+            val fm = parentFragmentManager
+            (fm.findFragmentByTag(ScenicSpotDetailBottomSheet.TAG) as? ScenicSpotDetailBottomSheet)
+                ?.dismissAllowingStateLoss()
+            ScenicSpotDetailBottomSheet.newInstance(spot)
+                .show(fm, ScenicSpotDetailBottomSheet.TAG)
+        }
+    }
+
     override fun onDestroyView() {
         googleMap = null
         clusterManager = null
@@ -138,4 +169,9 @@ class MapFragment : BaseFragmentHerit<FragmentMapBinding, MapViewModel>({
     }
 
     override fun listener() {}
+
+    companion object {
+        private val randomSpotSheetLock = Any()
+        private var randomSpotSheetShownThisAppSession = false
+    }
 }

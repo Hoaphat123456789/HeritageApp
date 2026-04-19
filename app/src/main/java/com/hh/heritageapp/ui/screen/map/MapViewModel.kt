@@ -23,6 +23,9 @@ class MapViewModel @Inject constructor(
     private val _mapStyleJson = MutableStateFlow<String?>(null)
     val mapStyleJson: StateFlow<String?> = _mapStyleJson.asStateFlow()
 
+    /** Một địa danh ngẫu nhiên từ danh sách đã load; null nếu chưa có dữ liệu. */
+    fun randomSpotOrNull(): ScenicSpot? = _spotsState.value.randomOrNull()
+
     init {
         loadMapData()
     }

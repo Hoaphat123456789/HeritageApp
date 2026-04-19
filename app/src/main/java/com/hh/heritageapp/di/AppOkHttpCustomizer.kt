@@ -6,6 +6,7 @@ import okhttp3.OkHttpClient
 import javax.inject.Inject
 class AppOkHttpCustomizer @Inject constructor(
     private val tokenProvider: TokenProvider,
+    private val unauthorizedInterceptor: UnauthorizedInterceptor,
 ) : OkHttpBuilderCustomizer {
     override fun customize(builder: OkHttpClient.Builder): OkHttpClient.Builder {
         return builder
@@ -20,6 +21,7 @@ class AppOkHttpCustomizer @Inject constructor(
                 }
                 chain.proceed(request)
             }
+            .addInterceptor(unauthorizedInterceptor)
             .certificatePinner(buildCertificatePinner())
     }
     private fun buildCertificatePinner(): CertificatePinner {

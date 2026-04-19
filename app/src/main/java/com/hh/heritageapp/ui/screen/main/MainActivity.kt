@@ -19,6 +19,7 @@ import androidx.navigation.ui.setupWithNavController
 import com.hh.heritageapp.R
 import com.hh.heritageapp.common.base.BaseActivityHerit
 import com.hh.heritageapp.databinding.ActivityMainBinding
+import com.hh.heritageapp.di.SessionExpiredNotifier
 import com.hh.heritageapp.di.TokenProvider
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -31,6 +32,9 @@ class MainActivity : BaseActivityHerit<ActivityMainBinding, MainViewModel>({
 
     @Inject
     lateinit var tokenProvider: TokenProvider
+
+    @Inject
+    lateinit var sessionExpiredNotifier: SessionExpiredNotifier
 
     private lateinit var navController: NavController
     private lateinit var appBarConfiguration: AppBarConfiguration
@@ -115,18 +119,30 @@ class MainActivity : BaseActivityHerit<ActivityMainBinding, MainViewModel>({
     override fun observer() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.logoutEvent.collect {
-                    tokenProvider.clearToken()
-                    navController.navigate(
-                        R.id.loginFragment,
-                        null,
-                        NavOptions.Builder()
-                            .setPopUpTo(R.id.homeFragment, true)
-                            .build()
-                    )
+                launch {
+                    viewModel.logoutEvent.collect {
+                        navigateToLoginClearingSession()
+                    }
+                }
+                launch {
+                    sessionExpiredNotifier.events.collect {
+                        navigateToLoginClearingSession()
+                    }
                 }
             }
         }
+    }
+
+    private fun navigateToLoginClearingSession() {
+        tokenProvider.clearToken()
+        if (navController.currentDestination?.id == R.id.loginFragment) return
+        navController.navigate(
+            R.id.loginFragment,
+            null,
+            NavOptions.Builder()
+                .setPopUpTo(R.id.homeFragment, true)
+                .build()
+        )
     }
 
     private fun updateLanguageIcon() {

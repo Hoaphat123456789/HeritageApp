@@ -1,7 +1,6 @@
 package com.hh.heritageapp.ui.screen.map
 
 import android.content.Intent
-import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -10,8 +9,20 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.core.os.BundleCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import android.graphics.drawable.Drawable
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.DataSource
+import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.bumptech.glide.load.engine.GlideException
+import com.bumptech.glide.request.RequestListener
+import com.bumptech.glide.request.target.Target
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
@@ -44,16 +55,42 @@ class ScenicSpotDetailBottomSheet : BottomSheetDialogFragment() {
             return
         }
         bindSpotData(spot)
-        setupNearbyRecyclerView()
+        setupNearbyRecyclerView(spot)
     }
 
     private fun bindSpotData(spot: ScenicSpot) {
         // Hero image
         if (!spot.imageUrl.isNullOrEmpty()) {
+            binding.pbHeroImage.visibility = View.VISIBLE
             Glide.with(this)
                 .load(spot.imageUrl)
+                .placeholder(R.color.home_hero_placeholder)
+                .thumbnail(0.1f)
+                .override(800, 600)
+                .diskCacheStrategy(DiskCacheStrategy.ALL)
                 .centerCrop()
-                .placeholder(ColorDrawable(0xFF1A3A2A.toInt()))
+                .listener(object : RequestListener<Drawable> {
+                    override fun onLoadFailed(
+                        e: GlideException?,
+                        model: Any?,
+                        target: Target<Drawable>,
+                        isFirstResource: Boolean,
+                    ): Boolean {
+                        hideHeroProgress()
+                        return false
+                    }
+
+                    override fun onResourceReady(
+                        resource: Drawable,
+                        model: Any,
+                        target: Target<Drawable>?,
+                        dataSource: DataSource,
+                        isFirstResource: Boolean,
+                    ): Boolean {
+                        hideHeroProgress()
+                        return false
+                    }
+                })
                 .into(binding.ivHeroImage)
         }
 
@@ -95,6 +132,10 @@ class ScenicSpotDetailBottomSheet : BottomSheetDialogFragment() {
         }
     }
 
+    private fun hideHeroProgress() {
+        _binding?.pbHeroImage?.visibility = View.GONE
+    }
+
     private fun bindTagStyle(category: String?) {
         val isNatural = category?.contains("NATURAL", ignoreCase = true) == true
             || category?.contains("MIXED", ignoreCase = true) == true
@@ -106,12 +147,29 @@ class ScenicSpotDetailBottomSheet : BottomSheetDialogFragment() {
         }
     }
 
-    private fun setupNearbyRecyclerView() {
+    private fun setupNearbyRecyclerView(currentSpot: ScenicSpot) {
         binding.rvNearby.apply {
             layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
             adapter = nearbyAdapter
         }
-        nearbyAdapter.submitList(PLACEHOLDER_NEARBY)
+        viewLifecycleOwner.lifecycleScope.launch {
+            val items = withContext(Dispatchers.IO) {
+                nearbyItemsFromAsset(currentSpot)
+            }
+            if (isAdded) {
+                nearbyAdapter.submitList(items)
+            }
+        }
+    }
+
+    /** 3 địa danh khác từ [ASSET_JSON], kèm ảnh nếu có. */
+    private fun nearbyItemsFromAsset(currentSpot: ScenicSpot): List<NearbySpotItem> {
+        val all = loadAllSpotsCached(requireContext().applicationContext)
+        return all
+            .filter { it.id != currentSpot.id }
+            .shuffled()
+            .take(3)
+            .map { NearbySpotItem(name = it.name, imageUrl = it.imageUrl) }
     }
 
     override fun onStart() {
@@ -143,12 +201,21 @@ class ScenicSpotDetailBottomSheet : BottomSheetDialogFragment() {
     companion object {
         const val TAG = "ScenicSpotDetailBottomSheet"
         private const val ARG_SPOT = "arg_spot"
+        private const val ASSET_JSON = "vietnam_scenic_spots.json"
 
-        private val PLACEHOLDER_NEARBY = listOf(
-            NearbySpotItem("Văn Miếu – Quốc Tử Giám"),
-            NearbySpotItem("Hoàng thành Thăng Long"),
-            NearbySpotItem("Chùa Trấn Quốc"),
-        )
+        private val spotsCacheLock = Any()
+        private var cachedSpots: List<ScenicSpot>? = null
+
+        private fun loadAllSpotsCached(context: android.content.Context): List<ScenicSpot> {
+            synchronized(spotsCacheLock) {
+                cachedSpots?.let { return it }
+                val json = context.assets.open(ASSET_JSON).bufferedReader().use { it.readText() }
+                val type = object : TypeToken<List<ScenicSpot>>() {}.type
+                val list: List<ScenicSpot> = Gson().fromJson(json, type)
+                cachedSpots = list
+                return list
+            }
+        }
 
         fun newInstance(spot: ScenicSpot): ScenicSpotDetailBottomSheet =
             ScenicSpotDetailBottomSheet().apply {
