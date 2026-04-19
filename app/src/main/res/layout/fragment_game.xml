@@ -12,10 +12,50 @@
         android:name="com.google.android.gms.maps.SupportStreetViewPanoramaFragment"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/layoutBottomPanel"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Street View đang tải / đổi vị trí -->
+    <FrameLayout
+        android:id="@+id/layoutStreetLoading"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/rank_overlay_scrim"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/streetViewHost"
+        app:layout_constraintEnd_toEndOf="@id/streetViewHost"
+        app:layout_constraintStart_toStartOf="@id/streetViewHost"
+        app:layout_constraintTop_toTopOf="@id/streetViewHost"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ProgressBar
+                android:id="@+id/progressStreetView"
+                style="?android:attr/progressBarStyleLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:indeterminate="true"
+                android:indeterminateTint="@color/home_gold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/street_view_loading"
+                android:textColor="@color/home_text_primary"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </FrameLayout>
 
     <!-- Gradient scrim phía trên bottom panel -->
     <View

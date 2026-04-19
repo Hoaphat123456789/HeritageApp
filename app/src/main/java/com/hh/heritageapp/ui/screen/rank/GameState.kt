@@ -29,6 +29,7 @@ data class GameState(
 }
 
 sealed class GameEvent {
+    data class ShowAnswerFeedback(val payload: AnswerFeedbackPayload) : GameEvent()
     data object ShowNextCountdown : GameEvent()
     data object TimerWarning : GameEvent()
 }

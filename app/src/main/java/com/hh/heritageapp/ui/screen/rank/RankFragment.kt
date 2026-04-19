@@ -1,16 +1,19 @@
 package com.hh.heritageapp.ui.screen.rank
 
 import android.graphics.Rect
+import android.os.Bundle
 import android.util.TypedValue
 import android.view.View
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.hh.heritageapp.common.base.BaseFragmentHerit
 import com.hh.heritageapp.databinding.FragmentRankBinding
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class RankFragment : BaseFragmentHerit<FragmentRankBinding, RankViewModel>({
@@ -23,7 +26,7 @@ class RankFragment : BaseFragmentHerit<FragmentRankBinding, RankViewModel>({
         RankScreenAdapter(onRankNow = { showCountdownDialog() })
     }
 
-    override fun initControl(view: View, savedInstanceState: android.os.Bundle?) {
+    override fun initControl(view: View, savedInstanceState: Bundle?) {
         val gridLayoutManager = GridLayoutManager(requireContext(), 2)
         gridLayoutManager.spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
             override fun getSpanSize(position: Int): Int =
@@ -69,9 +72,13 @@ class RankFragment : BaseFragmentHerit<FragmentRankBinding, RankViewModel>({
     }
 
     override fun observer() {
-        viewModel.rankItems
-            .onEach { items -> rankAdapter.submitList(items) }
-            .launchIn(scope)
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.rankItems.collect { items ->
+                    rankAdapter.submitList(items)
+                }
+            }
+        }
     }
 
     override fun listener() {

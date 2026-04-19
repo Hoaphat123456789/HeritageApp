@@ -149,4 +149,18 @@
     <string name="refine_your_knowledge_of_the_imperial_lineage_and_cultural_landmarks">Refine your knowledge of the Imperial lineage and cultural landmarks.</string>
     <string name="heritage_sites">Heritage Sites</string>
     <string name="view_all">View All</string>
+
+    <!-- Game answer feedback bottom sheet -->
+    <string name="game_feedback_title_full">Full Archive</string>
+    <string name="game_feedback_title_partial">Partial Archive</string>
+    <string name="game_feedback_title_missed">Missed</string>
+    <string name="game_feedback_title_timeout">Time\'s Up</string>
+    <string name="game_feedback_pts_earned">PTS EARNED</string>
+    <string name="game_feedback_continue">Continue →</string>
+    <string name="game_feedback_name_line">Name %1$d/5</string>
+    <string name="game_feedback_age_line">Age %1$d/5</string>
+    <string name="game_feedback_subtitle_fmt">%1$s · %2$d yrs old</string>
+    <string name="game_feedback_similarity_fmt">SIMILARITY: %1$d%%</string>
+    <string name="game_feedback_timeline_fmt">TIMELINE: ±%1$d YEARS</string>
+    <string name="street_view_loading">Đang tải Street View…</string>
 </resources>

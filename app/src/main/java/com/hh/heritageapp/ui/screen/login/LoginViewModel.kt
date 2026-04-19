@@ -64,6 +64,7 @@ class LoginViewModel @Inject constructor(
 
         viewModelScope.launch {
             val request = LoginRequest(
+                type = "mobile",
                 email = current.email,
                 password = current.password
             )

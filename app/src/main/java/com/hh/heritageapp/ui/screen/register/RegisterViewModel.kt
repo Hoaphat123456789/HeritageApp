@@ -69,6 +69,7 @@ class RegisterViewModel @Inject constructor(
 
         viewModelScope.launch {
             val request = RegisterRequest(
+                type = "mobile",
                 name = current.alias,
                 email = current.email,
                 password = current.password

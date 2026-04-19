@@ -17,7 +17,7 @@ interface ApiService {
     suspend fun logout(): BaseApiResponse<Any>
 
     @GET("player")
-    suspend fun getPlayer(): BaseApiResponse<UserResponse>
+    suspend fun getPlayer(): PlayerProfileResponse
 
     @POST("refresh-token")
     suspend fun refreshToken(): BaseApiResponse<Any>
@@ -26,13 +26,13 @@ interface ApiService {
     suspend fun getLocations(): BaseApiResponse<List<LocationResponse>>
 
     @GET("locations/random")
-    suspend fun getRandomLocations(@Query("count") count: Int): BaseApiResponse<List<LocationResponse>>
+    suspend fun getRandomLocations(@Query("count") count: Int, @Query("type") type: String = "mobile"): List<LocationResponse>
 
     @POST("heritage/check")
-    suspend fun checkHeritage(@Body request: HeritageCheckRequest): BaseApiResponse<HeritageCheckResponse>
+    suspend fun checkHeritage(@Body request: HeritageCheckRequest): HeritageCheckResponse
 
     @GET("leaderboard")
-    suspend fun getLeaderboard(): BaseApiResponse<List<UserResponse>>
+    suspend fun getLeaderboard(): List<UserResponse>
 
     @POST("chat")
     suspend fun chat(@Body request: ChatRequest): BaseApiResponse<ChatResponse>

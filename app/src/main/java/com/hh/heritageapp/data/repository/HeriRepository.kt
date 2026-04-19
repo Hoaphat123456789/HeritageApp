@@ -9,7 +9,7 @@ interface HeriRepository {
     fun register(request: RegisterRequest): Flow<BaseApiResponse<UserResponse>>
     fun login(request: LoginRequest): Flow<BaseApiResponse<UserResponse>>
     fun logout(): Flow<BaseApiResponse<Any>>
-    fun getPlayer(): Flow<BaseApiResponse<UserResponse>>
+    fun getPlayer(): Flow<BaseApiResponse<PlayerProfileResponse>>
     fun refreshToken(): Flow<BaseApiResponse<Any>>
     fun getLocations(): Flow<BaseApiResponse<List<LocationResponse>>>
     fun getRandomLocations(count: Int): Flow<BaseApiResponse<List<LocationResponse>>>

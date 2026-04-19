@@ -12,6 +12,7 @@ import androidx.navigation.fragment.findNavController
 import com.google.android.gms.maps.SupportStreetViewPanoramaFragment
 import com.google.android.gms.maps.StreetViewPanorama
 import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.StreetViewPanoramaLocation
 import com.hh.heritageapp.R
 import com.hh.heritageapp.common.base.BaseFragmentHerit
 import com.hh.heritageapp.databinding.FragmentGameBinding
@@ -54,15 +55,17 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
         streetFragment.getStreetViewPanoramaAsync { panorama ->
             streetViewPanorama = panorama
             panorama.isStreetNamesEnabled = false
-            panorama.setOnStreetViewPanoramaChangeListener { location ->
+            panorama.setOnStreetViewPanoramaChangeListener { location: StreetViewPanoramaLocation? ->
                 if (location?.panoId.isNullOrBlank()) {
                     panoramaValid = false
                     mainHandler.removeCallbacks(errorTimeoutRunnable)
+                    hideStreetViewLoading()
                     showStreetError()
                 } else {
                     panoramaValid = true
                     mainHandler.removeCallbacks(errorTimeoutRunnable)
                     binding.layoutStreetError.visibility = View.GONE
+                    hideStreetViewLoading()
                 }
             }
             // Load the initial spot as soon as the panorama is ready
@@ -116,6 +119,13 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
                 resetInputUI()
             }
         }
+
+        childFragmentManager.setFragmentResultListener(
+            AnswerFeedbackBottomSheet.RESULT_CONTINUE,
+            viewLifecycleOwner,
+        ) { _, _ ->
+            viewModel.proceedAfterAnswerFeedback()
+        }
     }
 
     // ──────────────────────────────────────────────
@@ -152,6 +162,10 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
         viewModel.events
             .onEach { event ->
                 when (event) {
+                    is GameEvent.ShowAnswerFeedback -> {
+                        dismissAiChatIfOpen()
+                        showAnswerFeedbackBottomSheet(event.payload)
+                    }
                     GameEvent.ShowNextCountdown -> {
                         dismissAiChatIfOpen()
                         showNextQuestionCountdown()
@@ -200,6 +214,12 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
         ).show()
     }
 
+    private fun showAnswerFeedbackBottomSheet(payload: AnswerFeedbackPayload) {
+        if (childFragmentManager.findFragmentByTag(AnswerFeedbackBottomSheet.TAG) != null) return
+        AnswerFeedbackBottomSheet.newInstance(payload)
+            .show(childFragmentManager, AnswerFeedbackBottomSheet.TAG)
+    }
+
     private fun showNextQuestionCountdown() {
         if (childFragmentManager.findFragmentByTag(CountdownDialog.TAG) != null) return
         CountdownDialog.newInstance(
@@ -235,13 +255,23 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
     private fun loadSpotPanorama(panorama: StreetViewPanorama, spot: RankHeritageSpot) {
         panoramaValid = false
         binding.layoutStreetError.visibility = View.GONE
+        showStreetViewLoading()
         mainHandler.removeCallbacks(errorTimeoutRunnable)
         panorama.setPosition(LatLng(spot.latitude, spot.longitude), spot.streetViewSearchRadiusMeters)
         mainHandler.postDelayed(errorTimeoutRunnable, STREET_VIEW_TIMEOUT_MS)
     }
 
+    private fun showStreetViewLoading() {
+        binding.layoutStreetLoading.visibility = View.VISIBLE
+    }
+
+    private fun hideStreetViewLoading() {
+        binding.layoutStreetLoading.visibility = View.GONE
+    }
+
     private fun showStreetError() {
         if (!isAdded) return
+        hideStreetViewLoading()
         binding.layoutStreetError.visibility = View.VISIBLE
     }
 
@@ -252,6 +282,7 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
 
     override fun onDestroyView() {
         mainHandler.removeCallbacks(errorTimeoutRunnable)
+        hideStreetViewLoading()
         streetViewPanorama = null
         super.onDestroyView()
     }

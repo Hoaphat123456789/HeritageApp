@@ -39,8 +39,7 @@ class LoginFragment : BaseFragmentHerit<FragmentLoginBinding, LoginViewModel>({
         }
 
         binding.btnLogin.setOnClickListener {
-            findNavController().navigate(R.id.action_loginFragment_to_homeFragment)
-//            viewModel.onLoginClicked()
+            viewModel.onLoginClicked()
         }
 
         binding.tvGoToRegister.setOnClickListener {

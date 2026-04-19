@@ -2,12 +2,14 @@ package com.hh.heritageapp.ui.screen.board
 
 import android.os.Bundle
 import android.view.View
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.hh.heritageapp.common.base.BaseFragmentHerit
 import com.hh.heritageapp.databinding.FragmentBoardBinding
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class BoardFragment : BaseFragmentHerit<FragmentBoardBinding, BoardViewModel>({
@@ -26,9 +28,13 @@ class BoardFragment : BaseFragmentHerit<FragmentBoardBinding, BoardViewModel>({
     }
 
     override fun observer() {
-        viewModel.boardItems
-            .onEach { items -> boardAdapter.submitList(items) }
-            .launchIn(scope)
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.boardItems.collect { items ->
+                    boardAdapter.submitList(items)
+                }
+            }
+        }
     }
 
     override fun listener() {

@@ -1,35 +1,114 @@
 package com.hh.heritageapp.ui.screen.board
 
+import androidx.lifecycle.viewModelScope
+import com.hh.app.libbase.common.type.ProgressType
 import com.hh.heritageapp.R
 import com.hh.heritageapp.common.base.BaseViewModelHerit
+import com.hh.heritageapp.data.model.respone.UserResponse
+import com.hh.heritageapp.data.repository.HeriRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.math.max
 
 @HiltViewModel
-class BoardViewModel @Inject constructor() : BaseViewModelHerit() {
+class BoardViewModel @Inject constructor(
+    private val repository: HeriRepository,
+) : BaseViewModelHerit() {
 
-    private val _boardItems = MutableStateFlow<List<BoardListItem>>(buildMockData())
+    private val _boardItems = MutableStateFlow<List<BoardListItem>>(emptyList())
     val boardItems: StateFlow<List<BoardListItem>> = _boardItems.asStateFlow()
 
-    private fun buildMockData(): List<BoardListItem> = buildList {
-        add(
-            BoardListItem.Podium(
-                rank1 = PodiumPlayer(1, "The Archivist", 18940),
-                rank2 = PodiumPlayer(2, "Marco Polo", 14205),
-                rank3 = PodiumPlayer(3, "Athena_99", 12880),
-            ),
+    init {
+        loadLeaderboard()
+    }
+
+    fun loadLeaderboard() {
+        viewModelScope.launch {
+            val currentUserId = runCatching {
+                justSubscribe(
+                    source = repository.getPlayer(),
+                    progressType = ProgressType.NoProgress,
+                ).first().id
+            }.getOrNull()
+
+            justSubscribe(
+                source = repository.getLeaderboard(),
+                progressType = ProgressType.ProgressDialog,
+            ).collect { users ->
+                _boardItems.value = mapUsersToBoardItems(users, currentUserId)
+            }
+        }
+    }
+
+    private fun mapUsersToBoardItems(
+        users: List<UserResponse>,
+        currentUserId: Int?,
+    ): List<BoardListItem> {
+        if (users.isEmpty()) return emptyList()
+        return buildList {
+            if (users.size >= 3) {
+                add(
+                    BoardListItem.Podium(
+                        rank1 = users[0].toPodiumPlayer(1),
+                        rank2 = users[1].toPodiumPlayer(2),
+                        rank3 = users[2].toPodiumPlayer(3),
+                    ),
+                )
+                users.drop(3).forEachIndexed { index, user ->
+                    val rank = index + 4
+                    add(user.toPlayerRow(rank, currentUserId))
+                }
+            } else {
+                users.forEachIndexed { index, user ->
+                    add(user.toPlayerRow(index + 1, currentUserId))
+                }
+            }
+        }
+    }
+
+    private fun UserResponse.toPodiumPlayer(rank: Int) = PodiumPlayer(
+        rank = rank,
+        username = displayName(),
+        points = scorePoints(),
+    )
+
+    private fun UserResponse.toPlayerRow(rank: Int, currentUserId: Int?) = BoardListItem.PlayerRow(
+        rank = rank,
+        username = displayName(),
+        userId = id?.toString().orEmpty(),
+        level = level ?: 0,
+        points = scorePoints(),
+        isCurrentUser = id != null && id == currentUserId,
+        resId = avatarDrawableRes(rank),
+    )
+
+    private fun UserResponse.displayName(): String =
+        name?.takeIf { it.isNotBlank() } ?: email?.takeIf { it.isNotBlank() } ?: "—"
+
+    private fun UserResponse.scorePoints(): Int =
+        max(0, rankProgress ?: rank ?: 0)
+
+    private fun avatarDrawableRes(rank: Int): Int {
+        val index = (rank - 1).mod(AVATAR_RES_IDS.size)
+        return AVATAR_RES_IDS[index]
+    }
+
+    companion object {
+        private val AVATAR_RES_IDS = intArrayOf(
+            R.drawable.ava_4,
+            R.drawable.ava_5,
+            R.drawable.ava_6,
+            R.drawable.ava_7,
+            R.drawable.ava_8,
+            R.drawable.ava_9,
+            R.drawable.ava_10,
+            R.drawable.ava_11,
+            R.drawable.ava_12,
         )
-        add(BoardListItem.PlayerRow(4, "CartoGeek", "88201", 38, 11450, false, R.drawable.ava_4))
-        add(BoardListItem.PlayerRow(5, "Scholar_1", "44921", 42, 10920, true, R.drawable.ava_5))
-        add(BoardListItem.PlayerRow(6, "GeoMaster_Pro", "32290", 35, 10105, false, R.drawable.ava_6))
-        add(BoardListItem.PlayerRow(7, "Lara_Arch", "10294", 40, 9840, false, R.drawable.ava_7))
-        add(BoardListItem.PlayerRow(8, "VascoDeGama", "77102", 31, 9510, false, R.drawable.ava_8))
-        add(BoardListItem.PlayerRow(9, "HistoryStar", "55821", 28, 9120, false, R.drawable.ava_9))
-        add(BoardListItem.PlayerRow(10, "AncientOne", "63409", 44, 8750, false, R.drawable.ava_10))
-        add(BoardListItem.PlayerRow(11, "ExplorerX", "21034", 25, 8300, false, R.drawable.ava_11))
-        add(BoardListItem.PlayerRow(12, "HeritagePro", "70012", 33, 7960, false, R.drawable.ava_12))
     }
 }

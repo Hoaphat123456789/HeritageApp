@@ -24,8 +24,16 @@ class HeriRepositoryImpl @Inject constructor(
         emit(apiService.logout())
     }
 
-    override fun getPlayer(): Flow<BaseApiResponse<UserResponse>> = flow {
-        emit(apiService.getPlayer())
+    override fun getPlayer(): Flow<BaseApiResponse<PlayerProfileResponse>> = flow {
+        val profile = apiService.getPlayer()
+        emit(
+            BaseApiResponse(
+                statusCode = profile.status,
+                message = null,
+                errorCode = null,
+                data = profile,
+            ),
+        )
     }
 
     override fun refreshToken(): Flow<BaseApiResponse<Any>> = flow {
@@ -37,15 +45,39 @@ class HeriRepositoryImpl @Inject constructor(
     }
 
     override fun getRandomLocations(count: Int): Flow<BaseApiResponse<List<LocationResponse>>> = flow {
-        emit(apiService.getRandomLocations(count))
+        val list = apiService.getRandomLocations(count)
+        emit(
+            BaseApiResponse(
+                statusCode = "Success",
+                message = null,
+                errorCode = null,
+                data = list,
+            ),
+        )
     }
 
     override fun checkHeritage(request: HeritageCheckRequest): Flow<BaseApiResponse<HeritageCheckResponse>> = flow {
-        emit(apiService.checkHeritage(request))
+        val body = apiService.checkHeritage(request)
+        emit(
+            BaseApiResponse(
+                statusCode = "Success",
+                message = null,
+                errorCode = null,
+                data = body,
+            ),
+        )
     }
 
     override fun getLeaderboard(): Flow<BaseApiResponse<List<UserResponse>>> = flow {
-        emit(apiService.getLeaderboard())
+        val list = apiService.getLeaderboard()
+        emit(
+            BaseApiResponse(
+                statusCode = "Success",
+                message = null,
+                errorCode = null,
+                data = list,
+            ),
+        )
     }
 
     override fun chat(request: ChatRequest): Flow<BaseApiResponse<ChatResponse>> = flow {
