@@ -12,30 +12,31 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
-import androidx.lifecycle.lifecycleScope
+import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.hh.heritageapp.R
 import com.hh.heritageapp.databinding.BottomSheetAiHintBinding
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import java.text.Normalizer
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class AiHintBottomSheet : BottomSheetDialogFragment() {
 
     private var _binding: BottomSheetAiHintBinding? = null
     private val binding get() = _binding!!
 
+    private val viewModel: AiHintViewModel by viewModels()
+
     private val adapter = AiChatAdapter()
     private val messages = mutableListOf<AiChatMessage>()
-    private var dotAnimJob: Job? = null
 
     private val spotName: String
         get() = arguments?.getString(ARG_SPOT_NAME) ?: getString(R.string.heritage_this)
 
+    private val locationId: Int?
+        get() = arguments?.takeIf { it.containsKey(ARG_LOCATION_ID) }?.getInt(ARG_LOCATION_ID)
 
     override fun getTheme(): Int = R.style.Theme_HeritageApp_BottomSheet_Dark
 
@@ -62,10 +63,6 @@ class AiHintBottomSheet : BottomSheetDialogFragment() {
         showGreeting()
     }
 
-    // ──────────────────────────────────────────────
-    // BottomSheet behavior
-    // ──────────────────────────────────────────────
-
     override fun onStart() {
         super.onStart()
         val dialog = dialog as? BottomSheetDialog ?: return
@@ -87,7 +84,6 @@ class AiHintBottomSheet : BottomSheetDialogFragment() {
         behavior.isDraggable = true
         behavior.state = BottomSheetBehavior.STATE_EXPANDED
     }
-
 
     private fun setupRecyclerView() {
         val llm = LinearLayoutManager(requireContext()).apply {
@@ -146,8 +142,6 @@ class AiHintBottomSheet : BottomSheetDialogFragment() {
         sendMessage(text)
     }
 
-
-
     private fun showGreeting() {
         val greeting = AiChatMessage(
             content = "Chào bạn! Tôi là Toto 🏛️ — chậm mà chắc, nhưng đầy bí mật!\n\nHãy hỏi tôi bất cứ điều gì về $spotName — lịch sử, kiến trúc hay các triều đại nhé.",
@@ -157,34 +151,23 @@ class AiHintBottomSheet : BottomSheetDialogFragment() {
         addMessage(greeting)
     }
 
-    // ──────────────────────────────────────────────
-    // Send & mock response
-    // ──────────────────────────────────────────────
-
     private fun sendMessage(text: String) {
-        // Add user message
         addMessage(
             AiChatMessage(
                 content = text,
                 type = AiChatMessage.Type.USER,
             ),
         )
-        // Lock input while AI "thinks"
         setInputEnabled(false)
-
-        // Show typing indicator
         val typingId = addTypingIndicator()
 
-        // 3-second mock delay then respond
-        viewLifecycleOwner.lifecycleScope.launch {
-            animateDots()
-            delay(3_000)
-            dotAnimJob?.cancel()
+        viewModel.sendChatMessage(text, locationId) { reply ->
+            if (!isAdded) return@sendChatMessage
             removeTypingIndicator(typingId)
-            val response = getMockResponse(text, spotName)
+            val body = reply.ifBlank { getString(R.string.chat_reply_empty) }
             addMessage(
                 AiChatMessage(
-                    content = response,
+                    content = body,
                     type = AiChatMessage.Type.AI,
                     timestamp = getString(R.string.chat_just_finished),
                 ),
@@ -192,21 +175,6 @@ class AiHintBottomSheet : BottomSheetDialogFragment() {
             setInputEnabled(true)
         }
     }
-
-    // ──────────────────────────────────────────────
-    // Typing animation
-    // ──────────────────────────────────────────────
-
-    private fun animateDots() {
-        dotAnimJob = viewLifecycleOwner.lifecycleScope.launch {
-            // Simple pulse: this is applied to the RecyclerView item via adapter position
-            // The typing item layout already has 3 dots with decreasing alphas
-        }
-    }
-
-    // ──────────────────────────────────────────────
-    // Message list helpers
-    // ──────────────────────────────────────────────
 
     private fun addMessage(msg: AiChatMessage) {
         messages.add(msg)
@@ -243,48 +211,6 @@ class AiHintBottomSheet : BottomSheetDialogFragment() {
         binding.btnSend.isEnabled = enabled
     }
 
-    // ──────────────────────────────────────────────
-    // Mock AI responses (keyword-based)
-    // ──────────────────────────────────────────────
-
-    private fun getMockResponse(question: String, spotName: String): String {
-        val q = question.normalize()
-        return when {
-            q.containsAny("kien truc", "xay dung", "phong cach", "thiet ke", "cong trinh") ->
-                "Kiến trúc tại $spotName phản ánh sự hòa quyện tuyệt vời giữa yếu tố bản địa và ảnh hưởng văn hóa lân cận.\n\nCác công trình được xây dựng theo nguyên tắc phong thủy, chú trọng sự hài hòa giữa con người và thiên nhiên. Vật liệu chủ yếu là đá tự nhiên, gạch nung và gỗ quý."
-
-            q.containsAny("lich su", "trieu dai", "thoi ky", "hinh thanh", "nguon goc") ->
-                "$spotName có lịch sử hàng thế kỷ, gắn liền với nhiều triều đại phong kiến Việt Nam.\n\nNơi đây từng là trung tâm văn hóa, chính trị và tâm linh của vùng, chứng kiến nhiều sự kiện lịch sử định hình bản sắc dân tộc."
-
-            q.containsAny("unesco", "cong nhan", "di san the gioi", "gia tri") ->
-                "$spotName được UNESCO công nhận là Di sản Thế giới nhờ đáp ứng các tiêu chí về giá trị nổi bật toàn cầu (OUV).\n\nTiêu chí bao gồm tính toàn vẹn, xác thực và kế hoạch bảo tồn bền vững được cam kết bởi Nhà nước Việt Nam."
-
-            q.containsAny("y nghia", "van hoa", "tam linh", "bieu tuong", "tinh than") ->
-                "Đối với người Việt, $spotName không chỉ là công trình vật chất mà còn là biểu tượng tinh thần thiêng liêng.\n\nNơi đây lưu giữ ký ức tập thể của nhiều thế hệ, là cầu nối giữa quá khứ hào hùng và hiện tại năng động."
-
-            q.containsAny("tham quan", "du lich", "cach di", "ve dep", "khi nao") ->
-                "$spotName mở cửa đón du khách quanh năm.\n\nThời điểm lý tưởng là mùa thu (tháng 9–11) khi thời tiết mát mẻ, ánh sáng đẹp cho nhiếp ảnh và ít đông đúc nhất. Buổi sáng sớm là khung giờ vàng để cảm nhận không khí thanh tịnh."
-
-            q.containsAny("bao nhieu tuoi", "nam nao", "the ky", "bao lau") ->
-                "Dựa trên các tư liệu lịch sử, $spotName được hình thành cách đây nhiều thế kỷ.\n\nNhiều công trình tại đây đã trải qua các lần tu sửa và trùng tu, nhưng vẫn giữ được giá trị và đặc trưng kiến trúc gốc."
-
-            else ->
-                "Câu hỏi thú vị về $spotName! 🏛️\n\nDi sản này ẩn chứa rất nhiều câu chuyện hấp dẫn. Hãy thử hỏi tôi về kiến trúc, lịch sử hình thành, giá trị UNESCO hoặc ý nghĩa văn hóa của nơi này nhé!"
-        }
-    }
-
-    // ──────────────────────────────────────────────
-    // Utils
-    // ──────────────────────────────────────────────
-
-    private fun String.normalize(): String =
-        Normalizer.normalize(this.trim().lowercase(), Normalizer.Form.NFD)
-            .replace(Regex("\\p{InCombiningDiacriticalMarks}+"), "")
-            .replace('đ', 'd')
-
-    private fun String.containsAny(vararg keywords: String): Boolean =
-        keywords.any { this.contains(it) }
-
     private fun hideKeyboard() {
         val imm = ContextCompat.getSystemService(requireContext(), InputMethodManager::class.java)
         imm?.hideSoftInputFromWindow(binding.root.windowToken, 0)
@@ -294,22 +220,20 @@ class AiHintBottomSheet : BottomSheetDialogFragment() {
         (dp * resources.displayMetrics.density).toInt()
 
     override fun onDestroyView() {
-        dotAnimJob?.cancel()
         _binding = null
         super.onDestroyView()
     }
 
-    // ──────────────────────────────────────────────
-    // Companion
-    // ──────────────────────────────────────────────
-
     companion object {
         const val TAG = "AiHintBottomSheet"
         private const val ARG_SPOT_NAME = "spot_name"
+        private const val ARG_LOCATION_ID = "location_id"
 
-        fun newInstance(spotName: String): AiHintBottomSheet =
+        fun newInstance(spotName: String, locationId: Int? = null): AiHintBottomSheet =
             AiHintBottomSheet().apply {
-                arguments = bundleOf(ARG_SPOT_NAME to spotName)
+                arguments = bundleOf(ARG_SPOT_NAME to spotName).apply {
+                    locationId?.let { putInt(ARG_LOCATION_ID, it) }
+                }
             }
     }
 }

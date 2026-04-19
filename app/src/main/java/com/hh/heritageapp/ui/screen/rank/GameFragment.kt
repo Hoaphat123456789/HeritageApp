@@ -9,17 +9,17 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.navigation.fragment.findNavController
-import com.google.android.gms.maps.SupportStreetViewPanoramaFragment
 import com.google.android.gms.maps.StreetViewPanorama
+import com.google.android.gms.maps.SupportStreetViewPanoramaFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.StreetViewPanoramaLocation
 import com.hh.heritageapp.R
 import com.hh.heritageapp.common.base.BaseFragmentHerit
 import com.hh.heritageapp.databinding.FragmentGameBinding
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.onEach
 
 @AndroidEntryPoint
@@ -50,7 +50,7 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
     private fun setupStreetView() {
         val streetFragment =
             childFragmentManager.findFragmentById(R.id.streetViewHost)
-                as? SupportStreetViewPanoramaFragment ?: return
+                    as? SupportStreetViewPanoramaFragment ?: return
 
         streetFragment.getStreetViewPanoramaAsync { panorama ->
             streetViewPanorama = panorama
@@ -102,7 +102,7 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
             } else false
         }
 
-        binding.btnHint.setOnClickListener {
+        binding.btnAi.setOnClickListener {
             showAiHint()
         }
 
@@ -166,10 +166,12 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
                         dismissAiChatIfOpen()
                         showAnswerFeedbackBottomSheet(event.payload)
                     }
+
                     GameEvent.ShowNextCountdown -> {
                         dismissAiChatIfOpen()
                         showNextQuestionCountdown()
                     }
+
                     GameEvent.TimerWarning -> showTimerWarningToast()
                 }
             }
@@ -183,7 +185,11 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
     private fun onSubmitClicked() {
         val name = binding.etHeritageName.text?.toString()?.trim() ?: ""
         if (name.isBlank()) {
-            Toast.makeText(requireContext(), "Hãy nhập tên di sản trước khi trả lời!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                requireContext(),
+                "Hãy nhập tên di sản trước khi trả lời!",
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
         hideKeyboard()
@@ -194,14 +200,16 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
 
     private fun showAiHint() {
         if (childFragmentManager.findFragmentByTag(AiHintBottomSheet.TAG) != null) return
-        val spotName = viewModel.gameState.value.currentSpot?.name ?: "di sản"
-        AiHintBottomSheet.newInstance(spotName)
+        val spot = viewModel.gameState.value.currentSpot
+        val spotName = spot?.name ?: "di sản"
+        val locationId = spot?.id?.toIntOrNull()
+        AiHintBottomSheet.newInstance(spotName, locationId)
             .show(childFragmentManager, AiHintBottomSheet.TAG)
     }
 
     private fun dismissAiChatIfOpen() {
         val sheet = childFragmentManager.findFragmentByTag(AiHintBottomSheet.TAG)
-            as? AiHintBottomSheet
+                as? AiHintBottomSheet
         sheet?.dismissAllowingStateLoss()
     }
 
@@ -257,7 +265,10 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
         binding.layoutStreetError.visibility = View.GONE
         showStreetViewLoading()
         mainHandler.removeCallbacks(errorTimeoutRunnable)
-        panorama.setPosition(LatLng(spot.latitude, spot.longitude), spot.streetViewSearchRadiusMeters)
+        panorama.setPosition(
+            LatLng(spot.latitude, spot.longitude),
+            spot.streetViewSearchRadiusMeters
+        )
         mainHandler.postDelayed(errorTimeoutRunnable, STREET_VIEW_TIMEOUT_MS)
     }
 

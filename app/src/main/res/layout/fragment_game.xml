@@ -140,17 +140,17 @@
                     android:layout_width="14dp"
                     android:layout_height="18dp"
                     android:layout_marginEnd="4dp"
-                    tools:src="@drawable/ic_rank_iron" />
+                    android:src="@drawable/ic_rank_iron" />
 
                 <TextView
                     android:id="@+id/tvRankTierName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
+                    android:text="Iron"
                     android:textColor="@color/home_gold"
                     android:textSize="13sp"
-                    android:textStyle="bold"
-                    tools:text="Iron" />
+                    android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
@@ -185,21 +185,8 @@
                 tools:text="0 / 5" />
         </LinearLayout>
 
-        <View
-            android:layout_width="1dp"
-            android:layout_height="28dp"
-            android:layout_marginHorizontal="12dp"
-            android:background="#1AFFF6DF" />
 
-        <TextView
-            android:id="@+id/btnHint"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:background="@drawable/bg_game_hint_btn"
-            android:gravity="center"
-            android:text="✦"
-            android:textColor="@color/home_gold"
-            android:textSize="16sp" />
+
     </LinearLayout>
 
     <!-- Street View không khả dụng -->
@@ -241,15 +228,25 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/layoutBottomPanel" />
 
+    <ImageButton
+        android:id="@+id/btnAi"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_ai"
+        app:layout_constraintBottom_toBottomOf="@+id/streetViewHost"
+        app:layout_constraintEnd_toEndOf="@+id/streetViewHost" />
+
     <!-- Bottom game panel (vẽ SAU viewCornerFill → trên đầu nó) -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutBottomPanel"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_game_bottom_panel"
+        android:paddingHorizontal="20dp"
         android:paddingTop="20dp"
         android:paddingBottom="24dp"
-        android:paddingHorizontal="20dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">

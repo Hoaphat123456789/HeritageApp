@@ -35,7 +35,7 @@ interface ApiService {
     suspend fun getLeaderboard(): List<UserResponse>
 
     @POST("chat")
-    suspend fun chat(@Body request: ChatRequest): BaseApiResponse<ChatResponse>
+    suspend fun chat(@Body request: ChatRequest): ChatResponse
 
     @POST("player/update-level")
     suspend fun updateLevel(@Body request: UpdateLevelRequest): BaseApiResponse<Any>

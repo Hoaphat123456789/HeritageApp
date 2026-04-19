@@ -81,7 +81,15 @@ class HeriRepositoryImpl @Inject constructor(
     }
 
     override fun chat(request: ChatRequest): Flow<BaseApiResponse<ChatResponse>> = flow {
-        emit(apiService.chat(request))
+        val body = apiService.chat(request)
+        emit(
+            BaseApiResponse(
+                statusCode = "Success",
+                message = null,
+                errorCode = null,
+                data = body,
+            ),
+        )
     }
 
     override fun updateLevel(request: UpdateLevelRequest): Flow<BaseApiResponse<Any>> = flow {

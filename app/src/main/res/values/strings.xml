@@ -163,4 +163,5 @@
     <string name="game_feedback_similarity_fmt">SIMILARITY: %1$d%%</string>
     <string name="game_feedback_timeline_fmt">TIMELINE: ±%1$d YEARS</string>
     <string name="street_view_loading">Đang tải Street View…</string>
+    <string name="chat_reply_empty">Chưa nhận được phản hồi. Bạn thử hỏi lại sau nhé.</string>
 </resources>
