@@ -16,7 +16,7 @@ fun BuildType.booleanConfigField(key: String, value: Boolean) =
 
 android {
     namespace = "com.hh.app.libbase"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         minSdk = 24

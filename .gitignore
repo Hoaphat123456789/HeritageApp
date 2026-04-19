@@ -16,3 +16,5 @@ local.properties
 .idea
 .cursor
 .vscode
+/app/keystore.jks
+/app/release

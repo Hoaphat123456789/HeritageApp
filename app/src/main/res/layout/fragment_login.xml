@@ -184,6 +184,20 @@
                         android:textStyle="normal" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    android:id="@+id/cbRememberMe"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/login_remember_me"
+                    android:textColor="@color/login_text_muted"
+                    android:textSize="@dimen/_12ssp"
+                    app:buttonTint="@color/login_teal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/passwordInputLayout" />
+
                 <TextView
                     android:id="@+id/btnLogin"
                     android:layout_width="0dp"
@@ -199,7 +213,7 @@
                     android:textSize="@dimen/_18ssp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/passwordInputLayout" />
+                    app:layout_constraintTop_toBottomOf="@id/cbRememberMe" />
 
                 <TextView
                     android:id="@+id/tvOr"

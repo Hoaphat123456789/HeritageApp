@@ -1,6 +1,5 @@
 package com.hh.heritageapp.ui.screen.study
 
-import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -75,9 +74,10 @@ class StudyAdapter(
     inner class StatsVH(private val b: ItemStudyStatsBinding) :
         RecyclerView.ViewHolder(b.root) {
 
-        @SuppressLint("SetTextI18n")
         fun bind(item: StudyListItem.Stats) {
-            b.tvStudyKnowledge.text = "${item.knowledgeDepth}%"
+            val ctx = b.root.context
+            b.tvStudyKnowledge.text =
+                ctx.getString(R.string.study_knowledge_percent_fmt, item.knowledgeDepth)
             b.tvStudyLessons.text = item.lessons.toString()
         }
     }
@@ -105,12 +105,12 @@ class StudyAdapter(
     inner class SiteCardVH(private val b: ItemStudySiteCardBinding) :
         RecyclerView.ViewHolder(b.root) {
 
-        @SuppressLint("SetTextI18n")
         fun bind(item: StudyListItem.SiteCard) {
+            val ctx = b.root.context
             b.tvStudySiteName.text = item.name
             b.tvStudySiteType.text = item.type
-            b.tvStudySiteLevel.text = "LVL ${item.level.toString().padStart(2, '0')}"
-            GlideCommons.loadIntoImageView(b.root.context, item.resId,b.ivStudySiteImage)
+            b.tvStudySiteLevel.text = ctx.getString(R.string.study_site_level_fmt, item.level)
+            GlideCommons.loadIntoImageView(ctx, item.resId, b.ivStudySiteImage)
         }
     }
 

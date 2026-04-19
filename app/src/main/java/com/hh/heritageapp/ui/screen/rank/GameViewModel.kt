@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.hh.app.libbase.common.LocalizationHelper
 import com.hh.app.libbase.common.type.ProgressType
 import com.hh.heritageapp.R
 import com.hh.heritageapp.common.base.BaseViewModelHerit
@@ -181,6 +182,9 @@ class GameViewModel @Inject constructor(
         return Pair(localOk, null)
     }
 
+    private fun localizedAppContext(): Context =
+        LocalizationHelper.wrapWithSavedLanguage(context)
+
     private fun buildAnswerFeedbackPayload(
         spot: RankHeritageSpot,
         guessedName: String,
@@ -189,6 +193,7 @@ class GameViewModel @Inject constructor(
         isCorrect: Boolean,
         isTimeout: Boolean,
     ): AnswerFeedbackPayload {
+        val resCtx = localizedAppContext()
         val titleKind = when {
             isTimeout -> AnswerFeedbackKinds.TIMEOUT
             isCorrect -> AnswerFeedbackKinds.FULL
@@ -200,31 +205,31 @@ class GameViewModel @Inject constructor(
             }
         }
         val statusTitle = when (titleKind) {
-            AnswerFeedbackKinds.FULL -> context.getString(R.string.game_feedback_title_full)
-            AnswerFeedbackKinds.PARTIAL -> context.getString(R.string.game_feedback_title_partial)
-            AnswerFeedbackKinds.MISSED -> context.getString(R.string.game_feedback_title_missed)
-            AnswerFeedbackKinds.TIMEOUT -> context.getString(R.string.game_feedback_title_timeout)
-            else -> context.getString(R.string.game_feedback_title_missed)
+            AnswerFeedbackKinds.FULL -> resCtx.getString(R.string.game_feedback_title_full)
+            AnswerFeedbackKinds.PARTIAL -> resCtx.getString(R.string.game_feedback_title_partial)
+            AnswerFeedbackKinds.MISSED -> resCtx.getString(R.string.game_feedback_title_missed)
+            AnswerFeedbackKinds.TIMEOUT -> resCtx.getString(R.string.game_feedback_title_timeout)
+            else -> resCtx.getString(R.string.game_feedback_title_missed)
         }
         val actualAge = (check?.location?.yearsOld ?: spot.spotAgeYears).coerceAtLeast(0)
         val displayName = check?.location?.name?.takeIf { it.isNotBlank() } ?: spot.name
-        val subtitle = context.getString(R.string.game_feedback_subtitle_fmt, displayName, actualAge)
+        val subtitle = resCtx.getString(R.string.game_feedback_subtitle_fmt, displayName, actualAge)
         val description = (check?.location?.description?.takeIf { it.isNotBlank() } ?: spot.note)
             .orEmpty()
-            .ifBlank { "—" }
+            .ifBlank { resCtx.getString(R.string.spot_detail_value_empty) }
 
         val nsDisplay = (check?.nameScore ?: 0).coerceIn(0, 5)
         val ageS = ageScore05(guessedYears, actualAge)
         val sim01 = (check?.similarity ?: 0.0).toFloat().coerceIn(0f, 1f)
         val pts = (sim01 * 2200f + nsDisplay * 220 + ageS * 180f).roundToInt().coerceAtLeast(0)
 
-        val nameLine = context.getString(R.string.game_feedback_name_line, nsDisplay)
-        val ageLine = context.getString(R.string.game_feedback_age_line, ageS)
+        val nameLine = resCtx.getString(R.string.game_feedback_name_line, nsDisplay)
+        val ageLine = resCtx.getString(R.string.game_feedback_age_line, ageS)
 
         val pctInt = (sim01 * 100f).roundToInt().coerceIn(0, 100)
-        val simLabel = context.getString(R.string.game_feedback_similarity_fmt, pctInt)
+        val simLabel = resCtx.getString(R.string.game_feedback_similarity_fmt, pctInt)
         val diffYears = abs(guessedYears - actualAge)
-        val timeline = context.getString(R.string.game_feedback_timeline_fmt, diffYears)
+        val timeline = resCtx.getString(R.string.game_feedback_timeline_fmt, diffYears)
 
         return AnswerFeedbackPayload(
             titleKind = titleKind,
@@ -286,7 +291,7 @@ class GameViewModel @Inject constructor(
 
     companion object {
         private const val ASSET = "rank_heritage_spots.json"
-        const val REQUESTED_RANDOM_COUNT = 20
+        const val REQUESTED_RANDOM_COUNT = 10
         private const val FALLBACK_MAX_QUESTIONS = 10
         const val QUESTION_TIME_SECONDS = 120
         const val WARNING_SECONDS = 10

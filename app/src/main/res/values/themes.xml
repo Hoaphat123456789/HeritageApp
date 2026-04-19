@@ -1,5 +1,15 @@
 
 <resources xmlns:tools="http://schemas.android.com/tools">
+<!--
+    Splash (Android 12+): nền đồng bộ với colorBackground / home.
+    postSplashScreenTheme chuyển sang theme chính sau khi Activity sẵn sàng.
+-->
+<style name="Theme.HeritageApp.Splash" parent="Theme.SplashScreen">
+    <item name="windowSplashScreenBackground">@color/colorBackground</item>
+    <item name="windowSplashScreenIconBackgroundColor">@color/colorBackground</item>
+    <item name="postSplashScreenTheme">@style/Theme.HeritageApp</item>
+</style>
+
 <!-- Base application theme. -->
 <style name="Theme.HeritageApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
     <!-- Primary brand color. -->

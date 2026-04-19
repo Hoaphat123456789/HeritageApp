@@ -1,6 +1,5 @@
 package com.hh.heritageapp.ui.screen.rank
 
-import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
@@ -12,6 +11,7 @@ import com.hh.heritageapp.databinding.ItemRankHeroBinding
 import com.hh.heritageapp.databinding.ItemRankLadderBinding
 import com.hh.heritageapp.databinding.ItemRankLadderHeaderBinding
 import com.hh.heritageapp.databinding.ItemRankProgressCardBinding
+import java.util.Locale
 
 class RankScreenAdapter(
     private val onRankNow: () -> Unit,
@@ -54,11 +54,13 @@ class RankScreenAdapter(
         private val binding: ItemRankHeroBinding,
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        @SuppressLint("SetTextI18n")
         fun bind(item: RankListItem.Hero) {
+            val ctx = binding.root.context
             binding.ivRankHeroIcon.setImageResource(item.tier.iconRes)
             binding.tvRankUsername.text = item.username
-            binding.tvRankSubtitle.text = "RANK ${item.rankNumber} — ${item.tier.displayName.uppercase()}"
+            val tierUpper = ctx.getString(item.tier.displayNameRes).uppercase(Locale.getDefault())
+            binding.tvRankSubtitle.text =
+                ctx.getString(R.string.rank_hero_subtitle_fmt, item.rankNumber, tierUpper)
         }
     }
 
@@ -70,10 +72,12 @@ class RankScreenAdapter(
             binding.btnRankNow.setOnClickListener { onRankNow() }
         }
 
-        @SuppressLint("SetTextI18n")
         fun bind(item: RankListItem.ProgressCard) {
-            binding.tvProgressStars.text = "${item.stars} / ${item.starsRequired} STARS"
-            binding.tvProgressPercent.text = "${item.progressPercent.toInt()}%"
+            val ctx = binding.root.context
+            binding.tvProgressStars.text =
+                ctx.getString(R.string.rank_progress_stars_fmt, item.stars, item.starsRequired)
+            binding.tvProgressPercent.text =
+                ctx.getString(R.string.rank_progress_percent_fmt, item.progressPercent.toInt())
             binding.progressBarRank.progress = item.progressPercent.toInt()
             binding.tvStatRankTier.text = item.rankNumber.toString()
             binding.tvStatLevel.text = item.level.toString()
@@ -92,7 +96,7 @@ class RankScreenAdapter(
         fun bind(item: RankListItem.LadderItem) {
             val ctx = binding.root.context
             binding.ivRankTierIcon.setImageResource(item.tier.iconRes)
-            binding.tvRankTierName.text = item.tier.displayName
+            binding.tvRankTierName.text = ctx.getString(item.tier.displayNameRes)
 
             if (item.isCurrentRank) {
                 binding.root.alpha = 1f

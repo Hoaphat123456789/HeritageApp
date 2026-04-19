@@ -10,8 +10,10 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.hh.heritageapp.R
 import com.hh.heritageapp.common.base.BaseFragmentHerit
 import com.hh.heritageapp.databinding.FragmentRankBinding
+import java.util.Locale
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -94,7 +96,8 @@ class RankFragment : BaseFragmentHerit<FragmentRankBinding, RankViewModel>({
 
     private fun showCountdownDialog() {
         if (childFragmentManager.findFragmentByTag(CountdownDialog.TAG) != null) return
-        val rankName = viewModel.rankState.value.currentTier.displayName.uppercase()
+        val tier = viewModel.rankState.value.currentTier
+        val rankName = getString(tier.displayNameRes).uppercase(Locale.getDefault())
         CountdownDialog.newInstance(rankName)
             .show(childFragmentManager, CountdownDialog.TAG)
     }

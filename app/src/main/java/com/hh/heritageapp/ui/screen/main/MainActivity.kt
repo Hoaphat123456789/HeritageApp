@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.appcompat.graphics.drawable.DrawerArrowDrawable
 import androidx.core.content.ContextCompat
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.GravityCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -41,6 +42,11 @@ class MainActivity : BaseActivityHerit<ActivityMainBinding, MainViewModel>({
 
     override val classTypeOfViewModel: Class<MainViewModel>
         get() = MainViewModel::class.java
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
+        super.onCreate(savedInstanceState)
+    }
 
     override fun initControl(savedInstanceState: Bundle?) {
         val navHostFragment = supportFragmentManager

@@ -81,10 +81,11 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
             stepSize = GameViewModel.STEP_YEARS.toFloat()
             value = GameViewModel.MIN_YEARS.toFloat()
         }
-        binding.tvYearsValue.text = "${GameViewModel.MIN_YEARS} Years"
+        binding.tvYearsValue.text =
+            getString(R.string.game_years_value_fmt, GameViewModel.MIN_YEARS)
 
         binding.sliderYears.addOnChangeListener { _, value, _ ->
-            binding.tvYearsValue.text = "${value.toInt()} Years"
+            binding.tvYearsValue.text = getString(R.string.game_years_value_fmt, value.toInt())
         }
     }
 
@@ -142,9 +143,11 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
 
         // Progress text
         viewModel.gameState
-            .map { it.progressText }
+            .map { it.answers.size to it.spots.size }
             .distinctUntilChanged()
-            .onEach { binding.tvProgress.text = it }
+            .onEach { (answered, total) ->
+                binding.tvProgress.text = getString(R.string.game_progress_fmt, answered, total)
+            }
             .launchIn(scope)
 
         // Current spot changes → reload Street View
@@ -187,8 +190,8 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
         if (name.isBlank()) {
             Toast.makeText(
                 requireContext(),
-                "Hãy nhập tên di sản trước khi trả lời!",
-                Toast.LENGTH_SHORT
+                getString(R.string.game_toast_name_required),
+                Toast.LENGTH_SHORT,
             ).show()
             return
         }
@@ -201,7 +204,7 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
     private fun showAiHint() {
         if (childFragmentManager.findFragmentByTag(AiHintBottomSheet.TAG) != null) return
         val spot = viewModel.gameState.value.currentSpot
-        val spotName = spot?.name ?: "di sản"
+        val spotName = spot?.name ?: getString(R.string.game_spot_name_fallback)
         val locationId = spot?.id?.toIntOrNull()
         AiHintBottomSheet.newInstance(spotName, locationId)
             .show(childFragmentManager, AiHintBottomSheet.TAG)
@@ -217,7 +220,7 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
         if (!isAdded) return
         Toast.makeText(
             requireContext(),
-            "⏰ Còn ${GameViewModel.WARNING_SECONDS} giây! Hãy nhanh lên!",
+            getString(R.string.game_timer_warning_fmt, GameViewModel.WARNING_SECONDS),
             Toast.LENGTH_LONG,
         ).show()
     }
@@ -231,7 +234,7 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
     private fun showNextQuestionCountdown() {
         if (childFragmentManager.findFragmentByTag(CountdownDialog.TAG) != null) return
         CountdownDialog.newInstance(
-            label = "NEXT QUESTION",
+            label = getString(R.string.countdown_label_next_question),
             resultKey = CountdownDialog.RESULT_KEY_NEXT,
         ).show(childFragmentManager, CountdownDialog.TAG)
     }
@@ -251,7 +254,8 @@ class GameFragment : BaseFragmentHerit<FragmentGameBinding, GameViewModel>(
     private fun resetInputUI() {
         binding.etHeritageName.setText("")
         binding.sliderYears.value = GameViewModel.MIN_YEARS.toFloat()
-        binding.tvYearsValue.text = "${GameViewModel.MIN_YEARS} Years"
+        binding.tvYearsValue.text =
+            getString(R.string.game_years_value_fmt, GameViewModel.MIN_YEARS)
         binding.btnSubmitGuess.isEnabled = true
         binding.layoutStreetError.visibility = View.GONE
     }

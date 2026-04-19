@@ -15,7 +15,6 @@ data class GameState(
     val isLoading: Boolean = true,
 ) {
     val currentSpot: RankHeritageSpot? get() = spots.getOrNull(currentIndex)
-    val progressText: String get() = "${answers.size}/${spots.size}"
     val totalQuestions: Int get() = spots.size
     val isAllAnswered: Boolean get() = answers.size >= spots.size && spots.isNotEmpty()
     val correctCount: Int get() = answers.count { it.isNameCorrect }

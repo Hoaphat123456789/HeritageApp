@@ -67,8 +67,9 @@
 
     <!-- Large countdown number (the HERO element) -->
     <TextView
+        android:gravity="center"
         android:id="@+id/tvCountdown"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:fontFamily="sans-serif-black"

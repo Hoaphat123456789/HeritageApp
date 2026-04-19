@@ -23,10 +23,10 @@ class HomeFragment : BaseFragmentHerit<FragmentHomeBinding, HomeViewModel>({
     private val homeAdapter by lazy {
         HomeAdapter(
             onStartGuessing = { showCountdownDialog() },
-            onViewMap = { toast("View Map") },
-            onSeeAll = { toast("See All") },
-            onEmbark = { toast("Embark") },
-            onGlobalStandings = { toast("Global Standings") }
+            onViewMap = { toast(getString(R.string.view_map)) },
+            onSeeAll = { toast(getString(R.string.see_all)) },
+            onEmbark = { toast(getString(R.string.embark)) },
+            onGlobalStandings = { toast(getString(R.string.global_standings)) },
         )
     }
 
@@ -65,7 +65,7 @@ class HomeFragment : BaseFragmentHerit<FragmentHomeBinding, HomeViewModel>({
 
     private fun showCountdownDialog() {
         if (childFragmentManager.findFragmentByTag(CountdownDialog.TAG) != null) return
-        CountdownDialog.newInstance(rankName = "CHALLENGER")
+        CountdownDialog.newInstance(rankName = getString(R.string.home_countdown_rank_challenger))
             .show(childFragmentManager, CountdownDialog.TAG)
     }
 

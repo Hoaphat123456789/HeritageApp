@@ -1,6 +1,5 @@
 package com.hh.heritageapp.ui.screen.board
 
-import android.annotation.SuppressLint
 import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -47,14 +46,17 @@ class BoardAdapter : ListAdapter<BoardListItem, RecyclerView.ViewHolder>(DiffCal
         private val binding: ItemBoardPodiumBinding,
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        @SuppressLint("SetTextI18n")
         fun bind(item: BoardListItem.Podium) {
+            val ctx = binding.root.context
+            val ptsFmt = { pts: Int ->
+                ctx.getString(R.string.board_points_fmt, numberFormat.format(pts))
+            }
             binding.tvNameRank1.text = item.rank1.username
-            binding.tvPointsRank1.text = "${numberFormat.format(item.rank1.points)} pts"
+            binding.tvPointsRank1.text = ptsFmt(item.rank1.points)
             binding.tvNameRank2.text = item.rank2.username
-            binding.tvPointsRank2.text = "${numberFormat.format(item.rank2.points)} pts"
+            binding.tvPointsRank2.text = ptsFmt(item.rank2.points)
             binding.tvNameRank3.text = item.rank3.username
-            binding.tvPointsRank3.text = "${numberFormat.format(item.rank3.points)} pts"
+            binding.tvPointsRank3.text = ptsFmt(item.rank3.points)
         }
     }
 
@@ -62,13 +64,16 @@ class BoardAdapter : ListAdapter<BoardListItem, RecyclerView.ViewHolder>(DiffCal
         private val binding: ItemBoardPlayerBinding,
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        @SuppressLint("SetTextI18n")
         fun bind(item: BoardListItem.PlayerRow) {
             val ctx = binding.root.context
             binding.tvBoardRank.text = item.rank.toString()
-            binding.tvBoardUsername.text =
-                if (item.isCurrentUser) "YOU (${item.username})" else item.username
-            binding.tvBoardInfo.text = "ID: ${item.userId} • LVL ${item.level}"
+            binding.tvBoardUsername.text = if (item.isCurrentUser) {
+                ctx.getString(R.string.board_row_you_fmt, item.username)
+            } else {
+                item.username
+            }
+            binding.tvBoardInfo.text =
+                ctx.getString(R.string.board_row_info_fmt, item.userId, item.level)
             binding.tvBoardPoints.text = numberFormat.format(item.points)
             GlideCommons.loadIntoImageView(ctx, item.resId, binding.ivBoardAvatar)
             if (item.isCurrentUser) {

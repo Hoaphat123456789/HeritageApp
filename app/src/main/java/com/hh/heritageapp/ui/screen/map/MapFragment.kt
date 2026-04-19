@@ -32,12 +32,9 @@ class MapFragment : BaseFragmentHerit<FragmentMapBinding, MapViewModel>({
     private var googleMap: GoogleMap? = null
     private var clusterManager: ClusterManager<SpotClusterItem>? = null
 
-    // Phát signal khi GoogleMap object sẵn sàng, dùng để đồng bộ với data flow
     private val mapReadyFlow = MutableStateFlow<GoogleMap?>(null)
 
     override fun initControl(view: View, savedInstanceState: android.os.Bundle?) {
-        // Hide toàn bộ container (không gọi requireView() trên child fragment vì view của nó
-        // chưa chắc đã được tạo tại thời điểm này → tránh IllegalStateException).
         binding.mapHost.alpha = 0f
         val mapFragment = childFragmentManager.findFragmentById(R.id.mapHost) as SupportMapFragment
         mapFragment.getMapAsync { map ->
@@ -48,8 +45,7 @@ class MapFragment : BaseFragmentHerit<FragmentMapBinding, MapViewModel>({
     }
 
     override fun observer() {
-        // Chờ CẢ HAI: map object sẵn sàng VÀ style JSON đã load từ IO thread.
-        // combine() giải quyết race condition giữa getMapAsync và executeWithCallback(IO).
+
         combine(
             mapReadyFlow.filterNotNull(),
             viewModel.mapStyleJson.filterNotNull(),
@@ -57,7 +53,6 @@ class MapFragment : BaseFragmentHerit<FragmentMapBinding, MapViewModel>({
             .take(1)
             .onEach { (map, styleJson) ->
                 map.runCatching { setMapStyle(MapStyleOptions(styleJson)) }
-                // Fade in map + ẩn loading cùng lúc khi tiles đã render xong với style đúng.
                 map.setOnMapLoadedCallback {
                     view?.let {
                         binding.mapHost.animate().alpha(1f).setDuration(250).start()
@@ -69,7 +64,6 @@ class MapFragment : BaseFragmentHerit<FragmentMapBinding, MapViewModel>({
             }
             .launchIn(scope)
 
-        // Cluster setup: chờ map sẵn sàng và spots đã load
         combine(
             mapReadyFlow.filterNotNull(),
             viewModel.spotsState.filter { it.isNotEmpty() },
@@ -98,7 +92,6 @@ class MapFragment : BaseFragmentHerit<FragmentMapBinding, MapViewModel>({
         map.setMaxZoomPreference(18f)
 
         val padding = resources.getDimensionPixelSize(R.dimen.map_bounds_padding)
-        // Overload với explicit width/height không cần view đã layout, move camera trước khi tiles render.
         runCatching {
             map.moveCamera(
                 CameraUpdateFactory.newLatLngBounds(
@@ -137,10 +130,6 @@ class MapFragment : BaseFragmentHerit<FragmentMapBinding, MapViewModel>({
         showRandomSpotBottomSheetIfPossible()
     }
 
-    /**
-     * Một lần duy nhất mỗi khi mở app (cold start): hiển thị bottom sheet địa danh ngẫu nhiên.
-     * Chuyển tab rồi quay lại Map sẽ không mở lại. Chờ [MapViewModel.spotsState] load xong nếu cần.
-     */
     private fun showRandomSpotBottomSheetIfPossible() {
         synchronized(randomSpotSheetLock) {
             if (randomSpotSheetShownThisAppSession) return

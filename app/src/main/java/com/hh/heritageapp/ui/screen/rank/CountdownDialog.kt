@@ -1,6 +1,5 @@
 package com.hh.heritageapp.ui.screen.rank
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -33,14 +32,14 @@ class CountdownDialog : BaseDialogFragmentVBNotVM<DialogCountdownBinding>(
         }
     }
 
-    @SuppressLint("SetTextI18n")
     override fun initControl(view: View, savedInstanceState: Bundle?) {
-        val label = arguments?.getString(ARG_LABEL) ?: "PREPARE YOURSELF"
-        val rankName = arguments?.getString(ARG_RANK_NAME) ?: ""
+        val label = arguments?.getString(ARG_LABEL) ?: getString(R.string.prepare_yourself)
+        val rankName = arguments?.getString(ARG_RANK_NAME).orEmpty()
 
         binding.tvCountdownLabel.text = label.uppercase()
         if (rankName.isNotEmpty()) {
-            binding.tvCountdownRankLabel.text = "$rankName RANK CHALLENGE"
+            binding.tvCountdownRankLabel.text =
+                getString(R.string.countdown_rank_challenge_format, rankName)
             binding.tvCountdownRankLabel.visibility = View.VISIBLE
         } else {
             binding.tvCountdownRankLabel.visibility = View.GONE
@@ -67,7 +66,7 @@ class CountdownDialog : BaseDialogFragmentVBNotVM<DialogCountdownBinding>(
                 animateOut()
                 delay(100)
             }
-            showNumber("GO!", isLast = true)
+            showNumber(getString(R.string.countdown_go), isLast = true)
             delay(700)
             finishCountdown()
         }
@@ -129,14 +128,14 @@ class CountdownDialog : BaseDialogFragmentVBNotVM<DialogCountdownBinding>(
 
         fun newInstance(
             rankName: String = "",
-            label: String = "PREPARE YOURSELF",
+            label: String? = null,
             resultKey: String = RESULT_KEY,
         ): CountdownDialog = CountdownDialog().apply {
-            arguments = bundleOf(
-                ARG_RANK_NAME to rankName,
-                ARG_LABEL to label,
-                ARG_RESULT_KEY to resultKey,
-            )
+            arguments = Bundle().apply {
+                putString(ARG_RANK_NAME, rankName)
+                putString(ARG_RESULT_KEY, resultKey)
+                if (!label.isNullOrEmpty()) putString(ARG_LABEL, label)
+            }
         }
     }
 }

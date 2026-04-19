@@ -27,6 +27,13 @@ class LoginFragment : BaseFragmentHerit<FragmentLoginBinding, LoginViewModel>({
         get() = LoginViewModel::class.java
 
     override fun initControl(view: View, savedInstanceState: Bundle?) {
+        if (savedInstanceState == null) {
+            viewModel.loadSavedCredentials()
+        }
+        val state = viewModel.uiState.value
+        binding.etEmail.setText(state.email)
+        binding.etPassword.setText(state.password)
+        binding.cbRememberMe.isChecked = state.rememberCredentials
     }
 
     override fun listener() {
@@ -40,6 +47,10 @@ class LoginFragment : BaseFragmentHerit<FragmentLoginBinding, LoginViewModel>({
 
         binding.btnLogin.setOnClickListener {
             viewModel.onLoginClicked()
+        }
+
+        binding.cbRememberMe.setOnCheckedChangeListener { _, isChecked ->
+            viewModel.onRememberMeChanged(isChecked)
         }
 
         binding.tvGoToRegister.setOnClickListener {

@@ -22,6 +22,7 @@ import javax.inject.Inject
 class LoginViewModel @Inject constructor(
     private val repository: HeriRepository
 ) : BaseViewModelHerit() {
+
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
 
@@ -44,6 +45,28 @@ class LoginViewModel @Inject constructor(
                 password = value,
                 passwordErrorRes = null
             ).withComputedEnabled()
+        }
+    }
+
+    fun loadSavedCredentials() {
+        val remember = sharedPrefHelper.getBoolean(KEY_LOGIN_REMEMBER, false)
+        val email = sharedPrefHelper.getString(KEY_LOGIN_EMAIL).orEmpty().trim()
+        val password = sharedPrefHelper.getString(KEY_LOGIN_PASSWORD).orEmpty()
+        _uiState.update {
+            LoginUiState(
+                email = email,
+                password = password,
+                rememberCredentials = remember
+            ).withComputedEnabled()
+        }
+    }
+
+    fun onRememberMeChanged(checked: Boolean) {
+        _uiState.update { it.copy(rememberCredentials = checked).withComputedEnabled() }
+        if (!checked) {
+            sharedPrefHelper.putShareBoolean(KEY_LOGIN_REMEMBER, false)
+            sharedPrefHelper.removeKey(KEY_LOGIN_EMAIL)
+            sharedPrefHelper.removeKey(KEY_LOGIN_PASSWORD)
         }
     }
 
@@ -76,9 +99,32 @@ class LoginViewModel @Inject constructor(
                     _uiState.update { it.copy(isLoading = loading).withComputedEnabled() }
                 }
             ).collect { userResponse ->
+                persistCredentialsForRememberMe(
+                    email = current.email,
+                    password = current.password,
+                    remember = current.rememberCredentials
+                )
                 _uiEvent.emit(LoginUiEvent.LoginSuccess(userResponse))
             }
         }
+    }
+
+    private fun persistCredentialsForRememberMe(email: String, password: String, remember: Boolean) {
+        if (remember) {
+            sharedPrefHelper.putShareBoolean(KEY_LOGIN_REMEMBER, true)
+            sharedPrefHelper.putShareString(KEY_LOGIN_EMAIL, email)
+            sharedPrefHelper.putShareString(KEY_LOGIN_PASSWORD, password)
+        } else {
+            sharedPrefHelper.putShareBoolean(KEY_LOGIN_REMEMBER, false)
+            sharedPrefHelper.removeKey(KEY_LOGIN_EMAIL)
+            sharedPrefHelper.removeKey(KEY_LOGIN_PASSWORD)
+        }
+    }
+
+    companion object {
+        private const val KEY_LOGIN_REMEMBER = "login_remember_credentials"
+        private const val KEY_LOGIN_EMAIL = "login_saved_email"
+        private const val KEY_LOGIN_PASSWORD = "login_saved_password"
     }
 
     private fun validateEmail(email: String): Int? {
@@ -99,6 +145,7 @@ class LoginViewModel @Inject constructor(
 data class LoginUiState(
     val email: String = "",
     val password: String = "",
+    val rememberCredentials: Boolean = false,
     val emailErrorRes: Int? = null,
     val passwordErrorRes: Int? = null,
     val isLoading: Boolean = false,

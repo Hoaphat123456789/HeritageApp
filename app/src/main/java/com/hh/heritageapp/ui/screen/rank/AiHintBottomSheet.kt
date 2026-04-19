@@ -11,7 +11,6 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
-import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -97,12 +96,13 @@ class AiHintBottomSheet : BottomSheetDialogFragment() {
     }
 
     private fun setupChips() {
+        val ctx = requireContext()
         val suggestions = listOf(
-            "Kiến trúc nơi này thuộc phong cách gì?",
-            "Lịch sử hình thành của $spotName?",
-            "Tại sao được UNESCO công nhận?",
-            "Ý nghĩa văn hóa của $spotName?",
-            "Nên đến thăm vào thời điểm nào?",
+            ctx.getString(R.string.ai_hint_chip_architecture),
+            ctx.getString(R.string.ai_hint_chip_history_fmt, spotName),
+            ctx.getString(R.string.ai_hint_chip_unesco),
+            ctx.getString(R.string.ai_hint_chip_culture_fmt, spotName),
+            ctx.getString(R.string.ai_hint_chip_visit_timing),
         )
         suggestions.forEach { text ->
             val chip = TextView(requireContext()).apply {
@@ -144,9 +144,9 @@ class AiHintBottomSheet : BottomSheetDialogFragment() {
 
     private fun showGreeting() {
         val greeting = AiChatMessage(
-            content = "Chào bạn! Tôi là Toto 🏛️ — chậm mà chắc, nhưng đầy bí mật!\n\nHãy hỏi tôi bất cứ điều gì về $spotName — lịch sử, kiến trúc hay các triều đại nhé.",
+            content = getString(R.string.ai_hint_greeting_fmt, spotName),
             type = AiChatMessage.Type.AI,
-            timestamp = "Vừa xong",
+            timestamp = getString(R.string.chat_just_finished),
         )
         addMessage(greeting)
     }
@@ -231,7 +231,8 @@ class AiHintBottomSheet : BottomSheetDialogFragment() {
 
         fun newInstance(spotName: String, locationId: Int? = null): AiHintBottomSheet =
             AiHintBottomSheet().apply {
-                arguments = bundleOf(ARG_SPOT_NAME to spotName).apply {
+                arguments = Bundle().apply {
+                    putString(ARG_SPOT_NAME, spotName)
                     locationId?.let { putInt(ARG_LOCATION_ID, it) }
                 }
             }

@@ -1,5 +1,6 @@
 package com.hh.heritageapp.ui.screen.board
 
+import android.content.Context
 import androidx.lifecycle.viewModelScope
 import com.hh.app.libbase.common.type.ProgressType
 import com.hh.heritageapp.R
@@ -7,6 +8,7 @@ import com.hh.heritageapp.common.base.BaseViewModelHerit
 import com.hh.heritageapp.data.model.respone.UserResponse
 import com.hh.heritageapp.data.repository.HeriRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,6 +20,7 @@ import kotlin.math.max
 @HiltViewModel
 class BoardViewModel @Inject constructor(
     private val repository: HeriRepository,
+    @param:ApplicationContext private val context: Context,
 ) : BaseViewModelHerit() {
 
     private val _boardItems = MutableStateFlow<List<BoardListItem>>(emptyList())
@@ -88,7 +91,8 @@ class BoardViewModel @Inject constructor(
     )
 
     private fun UserResponse.displayName(): String =
-        name?.takeIf { it.isNotBlank() } ?: email?.takeIf { it.isNotBlank() } ?: "—"
+        name?.takeIf { it.isNotBlank() } ?: email?.takeIf { it.isNotBlank() }
+            ?: context.getString(R.string.spot_detail_value_empty)
 
     private fun UserResponse.scorePoints(): Int =
         max(0, rankProgress ?: rank ?: 0)

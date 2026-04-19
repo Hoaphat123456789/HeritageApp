@@ -19,3 +19,37 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+-keepattributes Signature, InnerClasses, EnclosingMethod
+-keepattributes RuntimeVisibleAnnotations, RuntimeVisibleParameterAnnotations
+
+-keepattributes AnnotationDefault
+
+-keepclassmembers,allowshrinking,allowobfuscation interface * {
+    @retrofit2.http.* <methods>;
+}
+
+-keep,allowobfuscation interface <1>
+
+-keep,allowobfuscation interface * extends <1>
+
+-keep,allowoptimization,allowshrinking,allowobfuscation class kotlin.coroutines.Continuation
+
+-if interface * { @retrofit2.http.* public *** *(...); }
+-keep,allowoptimization,allowshrinking,allowobfuscation class <3>
+
+-keep,allowoptimization,allowshrinking,allowobfuscation class retrofit2.Response
+
+-dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
+-dontwarn javax.annotation.**
+-dontwarn kotlin.Unit
+-dontwarn retrofit2.KotlinExtensions
+-dontwarn retrofit2.KotlinExtensions$*
+
+-keep class com.hh.heritageapp.data.model.** { *; }
+-keep class com.hh.heritageapp.data.** { *; }
+
+-keepclassmembers class * {
+    public static * inflate(android.view.LayoutInflater, android.view.ViewGroup, boolean);
+    public static * inflate(android.view.LayoutInflater);
+}

@@ -96,7 +96,7 @@ class ScenicSpotDetailBottomSheet : BottomSheetDialogFragment() {
 
         // Region / category tags
         binding.tvTagRegion.text = spot.region ?: spot.province.uppercase()
-        binding.tvTagCategory.text = spot.category ?: "HERITAGE"
+        binding.tvTagCategory.text = spot.category ?: getString(R.string.spot_category_default)
         bindTagStyle(spot.category)
 
         // Header
@@ -107,8 +107,9 @@ class ScenicSpotDetailBottomSheet : BottomSheetDialogFragment() {
         binding.tvDescription.text = spot.detail.ifEmpty { spot.summary }
 
         // Details grid
-        binding.tvYearValue.text = spot.yearRecognized ?: "—"
-        binding.tvOtherNamesValue.text = spot.otherNames ?: "—"
+        val emptyValue = getString(R.string.spot_detail_value_empty)
+        binding.tvYearValue.text = spot.yearRecognized ?: emptyValue
+        binding.tvOtherNamesValue.text = spot.otherNames ?: emptyValue
 
         // Open in Maps
         binding.tvOpenInMaps.setOnClickListener {
@@ -123,7 +124,11 @@ class ScenicSpotDetailBottomSheet : BottomSheetDialogFragment() {
 
         // Bookmark
         binding.btnBookmark.setOnClickListener {
-            Toast.makeText(requireContext(), "Đã lưu ${spot.name}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                requireContext(),
+                getString(R.string.map_spot_bookmark_saved, spot.name),
+                Toast.LENGTH_SHORT,
+            ).show()
         }
 
         // SEE ALL nearby
@@ -162,7 +167,6 @@ class ScenicSpotDetailBottomSheet : BottomSheetDialogFragment() {
         }
     }
 
-    /** 3 địa danh khác từ [ASSET_JSON], kèm ảnh nếu có. */
     private fun nearbyItemsFromAsset(currentSpot: ScenicSpot): List<NearbySpotItem> {
         val all = loadAllSpotsCached(requireContext().applicationContext)
         return all
